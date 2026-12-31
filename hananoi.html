@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#192b25"/>
+  <title>花乃井｜建築案內</title>
+  <style>
+@font-face {font-family:LocalSerif;src:local("Noto Serif TC"),local("Microsoft JhengHei");font-display:swap}
+:root{color-scheme:light;--ink:#18342b;--paper:#eee9dc;--line:#bdb8a4;--muted:#685e51;--red:#833f3e;--forest:#24473a;--gold:#b99859;--serif:LocalSerif,"Noto Serif TC","Songti TC",serif;--sans:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;background:transparent;transition:background .16s,color .16s}button:focus-visible,input:focus-visible,#viewport:focus-visible{outline:2px solid #ae7851;outline-offset:2px}button:hover{background:#d9d2be}button[aria-pressed=true]{background:var(--forest);color:#f7f0df}p{line-height:1.65}h1,h2,p{margin:0}.mast{height:83px;background:#1a342b;color:#f3e8d2;border-bottom:3px solid #a47c4c;display:flex;align-items:center;justify-content:space-between;padding:0 30px}.identity{display:flex;gap:14px;align-items:center}.seal{font-family:var(--serif);width:44px;height:44px;border:1px solid currentColor;background:#843f3e;font-size:28px;display:grid;place-content:center;line-height:1}.identity h1{font-family:var(--serif);font-size:26px;letter-spacing:4px;font-weight:700;line-height:1.12}.identity p{font-size:11px;letter-spacing:2px;margin-top:5px;color:#d0c4a5}.mast-right{display:flex;align-items:center;gap:20px}.version{font-size:11px;color:#cfc2a7;letter-spacing:1px}.outline{border:1px solid #8a987d;padding:9px 13px;font-size:12px;letter-spacing:1px;color:#f4ead7}.outline:hover{background:#355347}.outline span{padding-left:6px;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;min-height:calc(100dvh - 83px)}.model{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:#ece8db;flex-wrap:wrap}.segmented,.controls{display:flex;gap:4px}.segmented{border:1px solid #b6b29f;padding:3px}.segmented button{padding:8px 17px;font-size:12px;white-space:nowrap}.controls button{border:1px solid #b6b29f;padding:8px 11px;font-size:12px;white-space:nowrap}.controls button[aria-pressed=true]{border-color:var(--forest)}
+#viewport{position:relative;overflow:hidden;flex:1;min-height:560px;background:#ded9c7;touch-action:none;isolation:isolate;outline:none}#scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}#scene:active{cursor:grabbing}#markerLayer{position:absolute;inset:0;pointer-events:none;z-index:1}.map-label{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:600;letter-spacing:.35px;background:#eee9dbe8;border:1px solid #5b674f;padding:4px 7px;white-space:nowrap;box-shadow:1px 2px 5px #20342230;pointer-events:auto;cursor:pointer;color:#18352b}.map-label::after{content:"";position:absolute;width:5px;height:5px;background:#6a7355;bottom:-3px;left:calc(50% - 2px);transform:rotate(45deg)}.map-label:hover,.map-label.selected{color:#fff9df;background:#793b39;border-color:#793b39}.map-label.small{font-size:9px;padding:2px 4px}.viewTitle{position:absolute;top:21px;left:23px;z-index:3;pointer-events:none}.viewTitle span{font-size:10px;letter-spacing:2px;font-weight:700;color:#7a5141}.viewTitle h2{font-family:var(--serif);margin-top:3px;font-size:25px;letter-spacing:2px}.viewTitle p{font-size:12px;margin-top:4px;color:#665e4d}.night-mode .viewTitle h2,.night-mode .viewTitle p{color:#e8dfcb}.night-mode .viewTitle span{color:#d5b37b}.night-mode .hints,.night-mode #orientation{color:#eee5d4;background:#20362ce0;border-color:#5f7360}.night-mode .map-label{background:#243a30e8;color:#f1e6cd;border-color:#bba77e}.night-mode .map-label:hover,.night-mode .map-label.selected{background:#944844;color:#fff}
+#orientation{position:absolute;right:20px;top:20px;border:1px solid #84917a;background:#ece8d7d9;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;z-index:3;color:#264536}#orientation span{position:absolute;top:1px;font-size:10px;font-weight:700}#northArrow{font-size:23px;line-height:1;color:#88413d;margin-top:3px;transform-origin:center}.zoom{position:absolute;right:20px;bottom:23px;z-index:3;display:flex;flex-direction:column;border:1px solid #919581;background:#efeadd}.zoom button{width:40px;height:39px;font-size:19px}.zoom button+button{border-top:1px solid #bdb8a4}.hints{position:absolute;bottom:20px;left:20px;padding:6px 8px;font-size:10px;letter-spacing:.5px;border:1px solid #b4b39d;background:#eee8d5c9;color:#5d5d50;pointer-events:none}
+#glScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#viewport{background:linear-gradient(135deg,#e7e2d1,#c2c8ac)}#viewport.night-mode{background:linear-gradient(135deg,#263b31,#162b28)}.viewTitle{background:#e8e2d1e8;padding:9px 12px;border-left:2px solid #a57953}.night-mode .viewTitle{background:#243b31de;border-color:#b9935e}
+.legend{padding:11px 18px;display:flex;gap:17px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:10px;background:#eee9de;color:#514d40}.legend span{display:flex;gap:5px;align-items:center}.legend i{width:9px;height:9px;border:1px solid #424a38;background:var(--swatch)}.routebar{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 18px;background:#f0ebdf;flex-wrap:wrap}.routebar strong{font-size:12px;align-self:center}.route-controls{display:flex;gap:7px}.route-controls button{padding:7px 10px;border:1px solid #b6ad99;font-size:11px;display:flex;align-items:center;gap:7px}.route-controls i{height:3px;width:17px;background:#a66a36;display:inline-block}.route-controls .water{background:#3d8c98}.route-controls .staff{background:#a34e52}.routebar p{color:#655e4e;font-size:11px;flex:1;min-width:155px}
+.sidebar{background:#f3efe4;display:flex;flex-direction:column;max-height:calc(100dvh - 83px)}.detail{padding:26px 22px 22px;background:#f3efe4;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;color:#874744;letter-spacing:2px;font-weight:700}.detail h2{font-family:var(--serif);font-size:28px;margin-top:5px;letter-spacing:1px}.detail .location{margin-top:4px;color:#82745d;font-size:11px}.detail #detailDesc{margin:12px 0 18px;color:#4c493f;font-size:13px;line-height:1.75}.detail-counts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #c7bea8;border-bottom:1px solid #c7bea8;padding:13px 0;gap:6px}.detail-counts div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.detail-counts div+div{border-left:1px solid #c7bea8}.detail-counts strong{font-family:var(--serif);font-size:24px;line-height:1;color:#8d4844}.detail-counts span{font-size:9px;color:#514d43}.catalog{padding:17px 19px 0;display:flex;flex-direction:column;flex:1;min-height:100px}.catalog-title{display:flex;align-items:baseline;justify-content:space-between}.catalog h2{font-family:var(--serif);font-size:19px;letter-spacing:1px}.catalog-title span{font-size:11px;color:#736b5a}.search{display:flex;align-items:center;gap:8px;border:1px solid #b7ae98;background:#faf7ee;padding:7px 11px;margin-top:12px}.search input{background:transparent;border:0;width:100%;min-width:0;color:var(--ink);outline:none;line-height:1.5}.search span{font-size:20px;line-height:1;color:#806e55}.filter{display:flex;gap:3px;margin:10px 0 8px}.filter button{font-size:11px;padding:7px 11px;border:1px solid #c6beaa}.filter button[aria-pressed=true]{border-color:#254739}#catalogItems{overflow:auto;min-height:80px;flex:1;scrollbar-width:thin;scrollbar-color:#ab9e82 transparent}.group-label{font-weight:700;letter-spacing:1px;margin:12px 0 3px;color:#8a4947;font-size:10px}.catalog-item{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:9px 7px;width:100%;border-bottom:1px solid #d1cab8;gap:5px}.catalog-item .name{font-size:13px;font-weight:600;color:#213a2e}.catalog-item small{font-size:10px;color:#85775e;white-space:nowrap}.catalog-item.selected{background:#dcd5c2;border-left:3px solid #873e3c;padding-left:4px}.catalog-item:hover{background:#e5deca}.empty{color:#7b715e;font-size:12px;padding:12px 2px}.sidebar footer{font-size:10px;color:#766b59;border-top:1px solid var(--line);padding:12px 19px;background:#eee8db}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 280px}.controls button{padding:7px}.segmented button{padding:8px 12px}.toolbar{padding:10px}.viewTitle{left:15px}.detail{padding:20px 17px}.catalog{padding-left:14px;padding-right:14px}#viewport{min-height:510px}.legend{gap:10px}.routebar{padding:10px}.routebar p{flex-basis:100%}.version{display:none}}
+@media(max-width:720px){.mast{padding:0 13px;height:66px}.identity h1{font-size:21px}.identity p{font-size:10px;letter-spacing:1px}.seal{width:35px;height:35px;font-size:23px}.mast-right{gap:6px}.outline{padding:6px 8px;font-size:10px}main{grid-template-columns:1fr;min-height:auto}.model{border-right:0}.toolbar{padding:8px 9px}.segmented button{padding:6px 10px}.controls button{padding:6px 8px}.controls span{display:none}#viewport{height:480px;min-height:0;flex:auto}.viewTitle{top:14px;left:14px}.viewTitle h2{font-size:21px}.viewTitle p{font-size:10px}.hints{font-size:9px;left:9px;bottom:10px}.zoom{right:9px;bottom:10px}.zoom button{width:34px;height:32px}.legend{font-size:9px;gap:7px;padding:8px 10px}.routebar{gap:8px}.sidebar{max-height:none}.detail{padding:19px}.catalog{padding:16px 18px 10px}.sidebar footer{padding:12px}.map-label.small{font-size:8px}.map-label{font-size:10px}#orientation{right:10px;top:12px;width:45px;height:45px}}
+[hidden]{display:none!important}#finish{border-top:1px solid #bfb69e;padding:10px 0 12px;margin-top:-4px}#finish span{font-size:10px;letter-spacing:1px;color:#8a4947;font-weight:700}#finish p{font-size:12px;line-height:1.6;margin-top:3px;color:#32473c}#roomFocus{width:100%;padding:11px 12px;background:#24473a;color:#f8edd6;border:1px solid #9b855e;font-weight:600;letter-spacing:.6px;text-align:center}#roomFocus:hover{background:#863f36}.room-mode{background:radial-gradient(ellipse at 54% 48%,#596b53 0%,#334d41 48%,#203b32 100%)!important}.room-mode .viewTitle{background:#283c32ec;color:#eee4ca;border-color:#ae5a3b}.room-mode .viewTitle span,.room-mode .viewTitle p{color:#d9bd88}.room-mode .hints{background:#203b32dd;color:#e6d5b5;border-color:#73866b}.room-mode.night-mode{background:radial-gradient(ellipse at 54% 48%,#3d5544,#172e28 78%)!important}
+
+</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="identity"><div class="seal">花</div><div><h1>花乃井</h1><p>昭和九年 · 建築案內</p></div></div>
+    <div class="mast-right"><span class="version">建築與庭園 V1.2</span><button class="outline" id="reset" title="重設視角">重設視角 <span>↻</span></button></div>
+  </header>
+  <main>
+    <section class="model" aria-label="花乃井園區三維模型">
+      <div class="toolbar">
+        <div class="segmented" aria-label="樓層選擇"><button data-floor="all" aria-pressed="true">全園區</button><button data-floor="1" aria-pressed="false">一樓</button><button data-floor="2" aria-pressed="false">二樓</button></div>
+        <div class="controls"><button id="roof" aria-label="切換屋頂" title="切換屋頂" aria-pressed="false">▱ <span>隱藏屋頂</span></button><button id="night" aria-label="切換日夜" title="切換日夜" aria-pressed="false">☾ <span>夜景</span></button><button id="labels" aria-label="切換名稱標記" title="切換名稱標記" aria-pressed="true">◎ <span>名稱</span></button></div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="拖曳旋轉，滾輪縮放，Shift 拖曳平移；可點選建築或房間">
+        <canvas id="glScene" aria-hidden="true"></canvas><canvas id="scene"></canvas><div id="markerLayer"></div>
+        <div class="viewTitle"><span>HANANOI 1934</span><h2 id="viewHeading">園區全覽</h2><p id="viewSub">朧川沿岸・月島</p></div>
+        <div id="orientation" title="北向"><span>北</span><div id="northArrow">▲</div></div>
+        <div class="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">－</button></div>
+        <div class="hints">拖曳旋轉 · 滾輪縮放 · Shift + 拖曳平移</div>
+      </div>
+      <div class="legend"><span><i style="--swatch:#d9bd84"></i> 宴客</span><span><i style="--swatch:#934945"></i> 私邸／貴賓</span><span><i style="--swatch:#7c8274"></i> 後勤</span><span><i style="--swatch:#668268"></i> 庭園</span><span><i style="--swatch:#456b6b"></i> 水域</span></div>
+      <div class="routebar"><strong>入館動線</strong><div class="route-controls"><button data-route="land" aria-pressed="false"><i class="land"></i> 陸路</button><button data-route="water" aria-pressed="false"><i class="water"></i> 水路</button><button data-route="staff" aria-pressed="false"><i class="staff"></i> 員工</button></div><p id="routeDescription">選擇動線以顯示概念路徑。</p></div>
+    </section>
+    <aside class="sidebar" aria-label="空間名錄">
+      <section class="detail" id="detail" aria-live="polite">
+        <div class="eyebrow" id="detailType">建築群</div><h2 id="detailName">花乃井</h2><p class="location" id="detailLocation">北向街道・南臨朧川</p><p id="detailDesc">創立於文化七年（1810）。兩層木造主棟與臨水離屋、私家庭園及碼頭相連，映照昭和九年的百年料亭風華。</p><div id="finish" hidden><span>室內材質與陳設</span><p id="finishText"></p></div><button id="roomFocus" hidden>室內細覽 →</button><div class="detail-counts"><div><strong>14</strong><span>主棟宴客空間</span></div><div><strong>3</strong><span>離館住宿客房</span></div><div><strong>1</strong><span>璃屋私人居所</span></div></div>
+      </section>
+      <section class="catalog">
+        <div class="catalog-title"><h2>空間名錄</h2><span id="count"></span></div>
+        <label class="search"><span>⌕</span><input id="find" placeholder="搜尋建築、房間" autocomplete="off" /></label>
+        <div class="filter"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="building" aria-pressed="false">建築</button><button data-filter="1" aria-pressed="false">一樓</button><button data-filter="2" aria-pressed="false">二樓</button></div>
+        <div id="catalogItems"></div>
+      </section>
+      <footer>概念模型 · 尚無施工尺度。私人區域出入依劇情權限。</footer>
+    </aside>
+  </main>
+  <script>
+/* Original, dependency-free low-poly architectural geometry. P0 relative layout. */
+(function(){
+  const faces=[], items=[], itemById={};
+  const P={earth:'#a9ae83', grass:'#829675',grassDark:'#637c62',stone:'#aca891',stoneLight:'#c5c1a6',road:'#a7a28c',water:'#577c78',wood:'#754b3b',darkWood:'#503b31',wall:'#cebe9d',roof:'#404d45',tile:'#2e3e36',tan:'#d1bb89',upper:'#d3c397',private:'#a96b58',staff:'#969b86',shoji:'#e4d8b4',red:'#8c413e',metal:'#6f7367'};
+  const item=(id,name,kind,loc,desc,x,z,y,group='building',floor=null,marker=true)=>{const a={id,name,kind,loc,desc,x,z,y,group,floor,marker};items.push(a);itemById[id]=a;return a;};
+  const V=(x,y,z)=>[x,y,z];
+  function face(points,color,id=null,opts={}){faces.push({points,color,id,...opts});}
+  function box(x,z,w,d,y,h,color,id=null,opts={}){
+    if(w<=0||d<=0||h<=0)return;
+    const a=x-w/2,b=x+w/2,c=z-d/2,e=z+d/2,t=y+h;
+    face([V(a,t,c),V(a,t,e),V(b,t,e),V(b,t,c)],color,id,{...opts,shade:1.04});
+    face([V(a,y,c),V(a,t,c),V(b,t,c),V(b,y,c)],color,id,{...opts,shade:.86});
+    face([V(b,y,e),V(b,t,e),V(a,t,e),V(a,y,e)],color,id,{...opts,shade:.91});
+    face([V(a,y,e),V(a,t,e),V(a,t,c),V(a,y,c)],color,id,{...opts,shade:.79});
+    face([V(b,y,c),V(b,t,c),V(b,t,e),V(b,y,e)],color,id,{...opts,shade:.96});
+  }
+  function ground(poly,color,y=0,id=null,opts={}){face(poly.map(p=>V(p[0],y,p[1])),color,id,{ground:true,...opts});}
+  function rect(x,z,w,d,y,color,id=null,opts={}){ground([[x-w/2,z-d/2],[x-w/2,z+d/2],[x+w/2,z+d/2],[x+w/2,z-d/2]],color,y,id,opts);}
+  function prism(x,z,r,h,y,color,id=null,n=7,opts={}){
+    let ring=Array.from({length:n},(_,i)=>[x+Math.cos(2*Math.PI*i/n)*r,z+Math.sin(2*Math.PI*i/n)*r]);
+    face(ring.map(a=>V(a[0],y+h,a[1])),color,id,{...opts,shade:1.09});
+    ring.forEach((a,i)=>{const b=ring[(i+1)%n];face([V(a[0],y,a[1]),V(a[0],y+h,a[1]),V(b[0],y+h,b[1]),V(b[0],y,b[1])],color,id,{...opts,shade:.84+.2*Math.abs(Math.sin(i))});});
+  }
+  function roof(x,z,w,d,y,rise,id,opts={}){
+    const e=.65,a=x-w/2-e,b=x+w/2+e,c=z-d/2-e,f=z+d/2+e,rr=y+rise,hip=Math.min(2.1,w*.16),u=a+hip,v=b-hip;
+    // Hipped gray tiles; subtle horizontal joins are geometry, not a pagoda.
+    face([V(a,y,c),V(b,y,c),V(v,rr,z),V(u,rr,z)],P.roof,id,{...opts,roof:true,shade:.89});
+    face([V(b,y,f),V(a,y,f),V(u,rr,z),V(v,rr,z)],P.roof,id,{...opts,roof:true,shade:1.06});
+    face([V(a,y,f),V(a,y,c),V(u,rr,z)],P.tile,id,{...opts,roof:true,shade:.94});
+    face([V(b,y,c),V(b,y,f),V(v,rr,z)],P.tile,id,{...opts,roof:true,shade:1.04});
+    box(x,z,Math.max(1,v-u+.2),.27,rr-.09,.22,P.darkWood,id,{...opts,roof:true});
+    for(let t=.25;t<.96;t+=.23){
+      const xx=a+hip*t,yy=b-hip*t,yh=y+rise*t,zn=c+(z-c)*t,zs=f+(z-f)*t;
+      face([V(xx,yh+.02,zn),V(yy,yh+.02,zn),V(yy-.025,yh+.04,zn+.09),V(xx+.025,yh+.04,zn+.09)],'#26372f',id,{...opts,roof:true,shade:1});
+      face([V(yy,yh+.02,zs),V(xx,yh+.02,zs),V(xx+.025,yh+.04,zs-.09),V(yy-.025,yh+.04,zs-.09)],'#34453c',id,{...opts,roof:true,shade:1});
+    }
+  }
+  function wall(x,z,w,d,y,h,id,opts={}){box(x,z,w,d,y,h,P.wall,id,opts);box(x,z,w,d,y,h*.10,P.darkWood,id,opts);}
+  function outer(x,z,w,d,y,h,id,opts={}){
+    const a=x-w/2,b=x+w/2,c=z-d/2,e=z+d/2,wt=.26;
+    // Shoji panels separated by exposed dark beams. The cutaway exposes room plan.
+    box(x,c,w,.3,y,h,P.wall,id,{...opts,exterior:true});box(x,e,w,.3,y,h,P.wall,id,{...opts,exterior:true});
+    box(a,z,.3,d,y,h,P.wall,id,{...opts,exterior:true});box(b,z,.3,d,y,h,P.wall,id,{...opts,exterior:true});
+    for(const zz of [c-.17,e+.17]){
+      box(x,zz,w,.18,y+.24,.22,P.darkWood,id,{...opts,exterior:true});
+      for(let xx=a+.9;xx<b-.5;xx+=2.2){
+        box(xx,zz,1.72,.045,y+.60,h*.59,P.shoji,id,{...opts,window:true,exterior:true});
+        box(xx-.91,zz,.16,.21,y+.06,h-.14,P.darkWood,id,{...opts,exterior:true});
+        box(xx,zz,1.73,.08,y+.60+h*.30,.08,P.wood,id,{...opts,exterior:true});
+        box(xx,zz,.07,.09,y+.60,h*.59,P.wood,id,{...opts,exterior:true});
+      }
+    }
+    for(const xx of [a-.17,b+.17])for(let zz=c+.9;zz<e-.5;zz+=2.2){
+      box(xx,zz,.045,1.72,y+.60,h*.59,P.shoji,id,{...opts,window:true,exterior:true});
+      box(xx,zz-.91,.21,.16,y+.06,h-.14,P.darkWood,id,{...opts,exterior:true});
+      box(xx,zz,.08,1.73,y+.60+h*.30,.08,P.wood,id,{...opts,exterior:true});
+    }
+    for(const zz of [c,e])box(x,zz,w+.15,.27,y+h-.17,.20,P.darkWood,id,{...opts,exterior:true});
+    for(const xx of [a,b])box(xx,z,.27,d+.15,y+h-.17,.20,P.darkWood,id,{...opts,exterior:true});
+  }
+  function room(id,name,group,kind,loc,desc,x1,z1,x2,z2,y,opts={}){
+    const x=(x1+x2)/2,z=(z1+z2)/2,w=x2-x1,d=z2-z1;
+    const floor=opts.floor||1,building=opts.building||'main';let color=opts.color||P.tan;
+    const info=item(id,name,kind,loc,desc,x,z,y+.2,group,floor,true);
+    info.interior={x1,z1,x2,z2,y,w,d};
+    let o={interior:true,floor,building};
+    box(x,z,w,d,y,.11,color,id,{...o,room:true});
+    // Floor divisions give a readable tatami texture even from overview.
+    if(!opts.noTatami){for(let a=x1+1.6;a<x2-.2;a+=1.6)box(a,z,.035,d-.22,y+.112,.008,'#8e896d',id,{...o,tatami:true});for(let a=z1+1.9;a<z2-.2;a+=1.9)box(x,a,w-.22,.035,y+.113,.008,'#9a9173',id,{...o,tatami:true});}
+    const h=opts.wallH||.66,t=.18,door=opts.door||'south';
+    function side(which){const hor=which==='north'||which==='south',length=hor?w:d,coord=which==='north'?z1:which==='south'?z2:which==='west'?x1:x2,center=hor?x:z;
+      if(which!==door){wall(hor?center:coord,hor?coord:center,hor?length:t,hor?t:length,y+.11,h,id,o);return;}
+      const gap=Math.min(1.5,length*.37),part=(length-gap)/2;
+      for(const sign of [-1,1]){const at=center+sign*(gap/2+part/2);wall(hor?at:coord,hor?coord:at,hor?part:t,hor?t:part,y+.11,h,id,o);}
+      box(hor?center:coord,hor?coord:center,hor?gap:.24,hor?.24:gap,y+.115,.025,P.wood,id,o);
+    }
+    for(const dside of ['north','south','west','east'])side(dside);
+    furnish(info,opts,o);
+  }
+  // Interior art direction: deep jade shadows, vermilion sun, charcoal timber,
+  // lacquer and aged gilt. All fittings stay within the established room bounds.
+  function furnish(info,opts,o){
+    const {id,kind,interior:r}=info,{x1,z1,x2,z2,w,d}=r,x=(x1+x2)/2,z=(z1+z2)/2,y=r.y+.12;
+    const general=kind==='一般座敷',upper=kind==='上等座敷',special=kind==='特等座敷',hallRoom=id==='hall',western=id==='western',privateRoom=id.startsWith('private-'),guest=kind==='住宿客房',riya=id==='riya-room',service=opts.building==='service';
+    const luxury=special||hallRoom,wood='#332922',edge='#6d4634',jade='#214f48',gold='#ba9851',paper='#d4c39b',lacquer='#211f1d',verm='#a74332';
+    const b=(X,Z,W,D,Y,H,C,extra={})=>box(X,Z,W,D,y+Y,H,C,id,{...o,...extra});
+    const p=(X,Z,R,H,Y,C,N=8)=>prism(X,Z,R,H,y+Y,C,id,N,o);
+    const floor=(X,Z,W,D,C,Y=.014,extra={})=>b(X,Z,W,D,Y,.008,C,{tatami:true,...extra});
+    const detail=(extra={})=>({...o,detailOnly:true,...extra});
+    const grade=general?'一般座敷':upper?'上等座敷':special?'特等座敷':hallRoom?'正式宴會':guest?'住宿客房':riya||privateRoom?'私人居所':service?'營運空間':'其他和室';
+    info.grade=grade;
+    // Alternating woven mat panels and the actual edging on each mat.
+    if(!opts.noTatami){const cols=Math.max(2,Math.round(w/1.65)),rows=Math.max(2,Math.round(d/1.9)),cw=(w-.24)/cols,cd=(d-.24)/rows;for(let a=0;a<cols;a++)for(let c=0;c<rows;c++){let xx=x1+.12+(a+.5)*cw,zz=z1+.12+(c+.5)*cd;floor(xx,zz,cw-.045,cd-.045,[(luxury||upper?'#b9ab74':'#a9aa7d'),'#c1b487','#a9a077'][(a+c)%3]);floor(xx-cw/2+.035,zz,.06,cd-.025,upper||luxury?'#344c3a':'#596044',.025);}}
+    // Architecture in detail mode only: rear walls, beams, shoji grids, transoms.
+    // Visibility controller automatically cuts the two camera-facing walls away.
+    for(const side of ['north','south','west','east']){
+      const hor=side==='north'||side==='south',len=hor?w:d,coord=side==='north'?z1:side==='south'?z2:side==='west'?x1:x2,center=hor?x:z,T=.14,H=2.95,door=opts.door||'south';
+      const add=(a,l,Y,h,c,t=T)=>box(hor?a:coord,hor?coord:a,hor?l:t,hor?t:l,y+Y,h,c,id,detail({cutawaySide:side}));
+      add(center,len,2.72,.24,wood);add(center,len,0,.12,wood);
+      const open=side===door,win=!open&&!western&&(((upper||luxury||guest||riya||privateRoom||id==='tea-room')&&(side==='east'||side==='south'))||(general&&side==='north')||(id==='kitchen'&&side==='north'));
+      const n=Math.max(2,Math.round(len/1.55)),pw=len/n;
+      for(let k=0;k<n;k++){const a=center-len/2+(k+.5)*pw;if(open&&Math.abs(a-center)<.83)continue;
+        if(win){add(a,pw-.12,.20,2.20,'#dfcda3',.09);for(let t=1;t<5;t++)add(a,pw-.08,.20+t*.44,.045,wood,.19);for(let t of [-1,0,1])add(a+t*pw*.25,.045,.20,2.20,wood,.18);add(a,pw-.1,2.43,.25,'#8e5d3b',.16);add(a,pw-.08,.15,.09,verm,.18);}else{add(a,pw-.07,.14,2.52,service?'#28534a':western?'#513c32':jade,.10);if(upper||luxury||riya){add(a,pw-.14,.18,.12,edge,.18);add(a,pw-.12,2.35,.08,luxury?gold:edge,.17);}}
+        add(a-pw/2+.045,.1,0,H,wood,.22);
+      }
+      add(center+len/2-.055,.12,0,H,wood,.22);
+    }
+    // Sun shafts and shoji lattice cast across tatami, in the reference palette.
+    if(!service&&!western&&!opts.noTatami&&!general){const sw=Math.min(w*.34,4.4),sd=Math.min(d*.50,3.6),sx=x2-sw/2-.28,sz=z-sd*.08;const light={sunPatch:true};floor(sx,sz,sw,sd,'#dfb67b',.032,light);for(let k=0;k<5;k++)floor(sx-sw/2+(k+.5)*sw/5,sz,.07,sd,'#944b37',.034,light);for(let k=0;k<3;k++)floor(sx,sz-sd/2+(k+.5)*sd/3,sw,.065,'#a95a40',.035,light);}
+    const fabric={kiri:'#70644e',hagi:'#885947',tsubaki:'#914839',fuji:'#655463',tachibana:'#917648',sakura:'#9d6559',matsu:'#34584c',take:'#3d6c61',ume:'#994b40',kiku:'#6e623c',tsuki:'#234c47',yuki:'#829286'}[id];
+    function cushion(X,Z,C='#354c43',premium=false){C=fabric||C;b(X,Z,.79,.65,.025,.12,C);if(premium){b(X,Z,.62,.48,.145,.012,'#78683f');b(X,Z,.54,.40,.158,.012,C);}}
+    function tray(X,Z,rich=false){b(X,Z,.46,.32,.55,.035,rich?lacquer:edge);p(X-.09,Z,.095,.09,.585,'#c8c6a5',7);p(X+.12,Z,.075,.08,.585,'#b14c39',7);}
+    function table(X,Z,W,D,{rich=false,seats=2,meal=true}={}){for(const xx of [-1,1])for(const zz of [-1,1])b(X+xx*(W/2-.14),Z+zz*(D/2-.12),.16,.16,.025,.40,wood);b(X,Z,W,D,.42,.12,rich?lacquer:edge);if(rich){b(X,Z,W+.03,D+.03,.40,.027,gold);b(X,Z,W-.18,D-.18,.54,.018,'#352c27');}const n=Math.max(1,Math.floor(seats/2));for(let k=0;k<n;k++){let xx=X-W/2+(k+.5)*W/n;for(const sign of [-1,1]){cushion(xx,Z+sign*(D/2+.55),rich?jade:'#80604a',rich);if(meal)tray(xx,Z+sign*D*.26,rich);}}}
+    function shelf(X,Z,W,D=.48,H=1.9,stock='books'){
+      b(X-W/2+.08,Z,.16,D,0,H,wood);b(X+W/2-.08,Z,.16,D,0,H,wood);b(X,Z-D/2+.06,W,.12,0,H,jade);for(let j=0;j<4;j++){let yy=.22+j*(H-.26)/4;b(X,Z,W,D,yy,.095,edge);for(let k=0;k<Math.floor(W/.40);k++){let xx=X-W/2+.25+k*.40;if(stock==='dishes'){p(xx,Z,.15,.065,yy+.1,['#c9c7ae','#6b9381','#b27d56'][k%3]);p(xx,Z,.12,.085,yy+.16,'#d3c4a1');}else if(stock==='boxes')b(xx,Z,.31,D*.65,yy+.1,.29,['#a07b52','#67543e','#b4a186'][k%3]);else{b(xx,Z,.30,D*.70,yy+.1,.085,['#d4c096','#b6986b','#dac9a5'][k%3]);b(xx,Z,.27,D*.62,yy+.19,.085,'#a98b6b');}}}
+    }
+    function alcove(rich=false,motif=0){const aw=Math.min(w*.42,3.8),az=z1+.38,ax=x1+aw/2+.3;b(ax,az,aw,.66,0,.18,wood);b(ax,az,aw-.15,.54,.18,.045,rich?lacquer:edge);b(ax-aw*.47,az,.14,.14,.22,1.75,wood);b(ax+aw*.47,az,.14,.14,.22,1.75,wood);
+      // Hanging scroll, ink painting, vase and seasonal branch.
+      b(ax-.28,az+.03,.68,.055,.62,1.22,rich?gold:paper);b(ax-.28,az+.065,.46,.035,.78,.87,'#e7d5aa');for(let k=0;k<4;k++)b(ax-.46+k*.10,az+.09,.065,.025,.90+k*.14,.15,jade);p(ax+aw*.28,az+.03,.17,.31,.23,rich?'#cbb999':'#729080');p(ax+aw*.28,az+.03,.09,.22,.54,jade,6);for(let k=0;k<3;k++)p(ax+aw*.28+(k-1)*.14,az+.03,.11,.10,.75+(k%2)*.08,[verm,'#b78355','#bdc5a2'][(motif+k)%3],5);
+      if(rich){const panel=Math.min(1.03,w*.105),sx=x2-panel*2-.4,sz=z1+.46;const fullGold=luxury||riya||id==='private-study';for(let k=0;k<4;k++){let xx=sx+(k-1.5)*panel;b(xx,sz,panel-.025,.15,.04,2.05,wood);b(xx,sz+.09,panel-.115,.035,.11,1.91,fullGold?(k%2?'#bd9954':'#c5a05c'):(k%2?'#31584c':'#396858'));b(xx,sz+.12,.13,.05,.18,1.40,fullGold?'#4b5340':'#a68e57');for(let j=0;j<4;j++){const offset=(j%2===0?-1:1)*(.10+j*.07);b(xx+offset,sz+.145,panel*.55,.045,.85+j*.24,.13,fullGold?['#315342','#416b4e','#69744e','#28594d'][j]:[gold,'#d2b17a','#6a7e5a','#a58854'][j]);}b(xx,sz+.12,panel-.14,.034,.25,.10,'#7d6941');}}
+    }
+    function bedding(X,Z,folded=false){b(X,Z,folded?1.3:1.65,folded?.76:2.15,.025,.14,'#d6c7a8');b(X,Z+.25,folded?1.22:1.58,folded?.65:1.55,.165,.12,'#61756a');b(X,Z-(folded?.15:.74),1.13,.46,.17,.15,'#e9d6ab');}
+    function desk(X,Z,large=false){table(X,Z,large?2.7:1.9,large?1.25:.90,{rich:large,seats:2,meal:false});b(X-.38,Z,.62,.47,.55,.035,paper);for(let k=0;k<4;k++)b(X-.38,Z-.16+k*.10,.46,.023,.588,.007,'#6c5a41');b(X+.55,Z,.30,.34,.55,.09,lacquer);p(X+.60,Z-.21,.09,.12,.55,'#b24f38');}
+    if(general||upper||special||hallRoom){
+      const names={kiri:'桐木・素色壁面',hagi:'萩花・茶褐織物',tsubaki:'椿花・暗朱器皿',fuji:'藤花・灰紫織物',tachibana:'橘枝・黃褐器皿',sakura:'櫻花・淡朱織物',matsu:'松景・青綠與金',take:'竹影・深青與素木',ume:'梅花・朱紅與漆金',kiku:'菊紋・暖金與墨綠',tsuki:'臨川宴席・金地屏風・黑漆膳',yuki:'庭景宴席・白梅掛軸・青磁',western:'皮革座椅・深木護壁・西洋地毯',hall:'大型正式宴會・金地屏風・成列漆膳'};
+      info.finish=names[id]||grade;info.desc+=' 室內提案：'+info.finish+'。';
+      if(western){floor(x,z,w*.71,d*.58,'#8e443b',.038);floor(x,z,w*.65,d*.51,'#ab7950',.041);floor(x,z,w*.59,d*.45,'#663a35',.044);for(let s of [-1,1]){b(x+s*w*.26,z,1.25,3.2,.05,.56,'#553b32');b(x+s*w*.29,z,.35,3.2,.61,.86,'#70463b');for(let t of [-1,1])b(x+s*w*.26,z+t*1.5,1.25,.3,.56,.35,'#70463b');}b(x,z,2.6,1.5,.14,.54,wood);shelf(x,z1+.47,2.5,.65,2.1,'books');return;}
+      if(hallRoom){alcove(true,3);for(let i=0;i<4;i++){let xx=x-w*.37+i*w*.245;table(xx,z+.7,Math.min(w*.18,4.2),1.1,{rich:true,seats:4});}return;}
+      const rich=upper||special;alcove(rich,special?2:upper?1:0);table(x,z+.55,Math.min(w*.59,special?7.2:upper?4.5:2.9),Math.min(d*.26,special?2.0:1.45),{rich,seats:special?8:upper?4:2});if(upper){b(x2-.75,z2-.6,1.2,.55,.04,.48,lacquer);p(x2-.77,z2-.6,.16,.32,.53,'#7e9383');}if(special){shelf(x1+.65,z2-.55,1.0,.58,.9,'dishes');b(x2-1.0,z2-.8,1.25,.55,.04,.45,lacquer);for(let k=0;k<2;k++){b(x2-2.4-k*.95,z2-.72,.66,.43,.05,.38,lacquer);p(x2-2.4-k*.95,z2-.72,.15,.24,.43,k?verm:gold);}if(id==='tsuki'){table(x-w*.34,z-.15,1.6,.92,{rich:true,seats:2,meal:false});}}return;
+    }
+    if(service){
+      if(id==='kitchen'){info.finish='木作料理台・陶瓷器皿・鐵鍋與吊燈';b(x,z,Math.min(w*.58,5.5),1.8,0,.83,wood);b(x,z,Math.min(w*.60,5.7),1.86,.83,.14,'#b5a176');for(let k=0;k<4;k++)p(x-1.6+k*.9,z,.28,.12,.98,['#8ba38a','#c6b079','#a34d3d','#d5c7a5'][k]);b(x-.75,z+.54,1.2,.58,.98,.07,'#947052');for(let k=0;k<5;k++)b(x-1.16+k*.17,z+.55,.12,.35,1.05,.075,'#8b9c55');b(x+.27,z+.48,.66,.06,1.055,.04,'#b4b9a9');b(x+.68,z+.48,.20,.065,1.065,.07,wood);shelf(x,z1+.42,w*.57,.64,2.1,'dishes');b(x1+.8,z+.15,1.25,3.45,.02,.91,'#5d4d3b');b(x1+.8,z+.15,1.20,3.40,.91,.12,'#a6a18a');b(x1+.8,z-.45,.95,1.15,1.03,.09,'#536b61');p(x1+.8,z+1.06,.34,.27,1.04,'#9a6240');b(x2-.65,z+.7,.95,3,.02,.95,'#51594f');for(let k=0;k<3;k++){p(x2-.65,z-.25+k*.98,.38,.17,1.0,'#303c37');p(x2-.65,z-.25+k*.98,.27,.20,1.17,'#997648');}box(x,z,.04,.04,y+2.56,.42,wood,id,detail());prism(x,z,.43,.18,y+2.4,'#b59d62',id,8,detail());prism(x,z,.19,.14,y+2.28,'#ebd8a0',id,8,detail());}
+      else if(id==='foodstore'||id==='dishstore'||id==='records'){info.finish=id==='records'?'暗色木櫃・帳冊和紙・朱光照入':'分類木架・木箱／器皿';shelf(x,z1+.46,w-.75,.70,2.25,id==='dishstore'?'dishes':id==='foodstore'?'boxes':'books');shelf(x,z2-.46,w-.75,.70,2.25,id==='dishstore'?'dishes':id==='foodstore'?'boxes':'books');if(id==='records')desk(x,z);}
+      else if(id==='account'||id==='switch'){info.finish='木案・簿冊、分格文件櫃';shelf(x,z1+.45,w-.8,.72,2.15,'books');desk(x-1.3,z);desk(x+1.45,z);if(id==='switch'){b(x2-.65,z1+1,.8,1.5,.05,1.7,wood);for(let k=0;k<6;k++)b(x2-.19,z1+.4+k*.23,.09,.09,1.1,.08,gold);}}
+      else {info.finish='簡樸員工起居・木椅與收納櫃';table(x,z,2.5,1,{seats:4,meal:false});shelf(x,z1+.35,w*.55,.5,1.1,'boxes');}return;
+    }
+    if(riya){info.finish='作家居所・黑漆書案、稿紙、藏書、押入與收納寢具';info.desc='綾小路雅嗣的實際居所，黑漆低書案、稿紙、藏書、墨硯、私人接待及寢具收納；不列入離館。';alcove(true,2);desk(x,z-.45,true);shelf(x1+2.2,z2-.45,3.4,.62,1.75,'books');b(x2-1.3,z1+.52,2.1,.8,0,1.8,wood);b(x2-1.3,z1+.96,1.9,.09,.09,1.65,jade);bedding(x2-1.6,z2-1.0,true);return;}
+    if(guest||id==='private-bed'||id==='private-okami'||id==='private-player'){info.finish=guest?'待客寢具・衣箱・小低桌與庭景':'私人寢具、衣箱與書案';alcove(guest);bedding(x+w*.21,z+.7,guest);desk(x-w*.19,z-.1);b(x2-.7,z1+.6,1.1,.9,.02,1.3,wood);return;}
+    if(id==='private-study'){info.finish='宗臣的深漆書案、帳務文件、古董及庭景';alcove(true,1);desk(x,z+.55,true);shelf(x,z1+.46,w*.55,.6,1.85,'books');return;}
+    if(id.includes('bath')){info.finish='木製浴槽、石地板、盥洗用具';b(x+w*.22,z,Math.min(2.5,w*.35),Math.min(1.7,d*.56),0,.55,wood);b(x+w*.22,z,Math.min(2.15,w*.28),Math.min(1.35,d*.46),.53,.025,'#6b8c80');return;}
+    info.finish='榻榻米、素木桌及掛軸';if(!opts.noTatami)alcove(false);if(opts.furniture!==false)table(x,z+.5,Math.min(w*.42,2.5),1.1,{seats:2,meal:false});
+  }
+  function hall(x,z,w,d,y,id,opts={}){box(x,z,w,d,y,.12,'#9b8060',id,{interior:true,room:true,...opts});}
+  function oneBuilding(id,name,kind,loc,desc,x,z,w,d,h=3,opts={}){
+    item(id,name,kind,loc,desc,x,z,h+1.7,'building',null,true);
+    box(x,z,w+.6,d+.6,.04,.45,'#8b8a74',id);box(x,z,w,d,.49,.18,P.wood,id);
+    outer(x,z,w,d,.67,h,id,{building:id,floor:1});roof(x,z,w,d,h+.66,opts.rise||1.55,id,{building:id,floor:1});
+    if(opts.engawa!==false){box(x,z+d/2+.8,w+1.4,1.4,.45,.20,P.wood,id,{building:id,floor:1});for(let k=x-w/2;k<x+w/2+.7;k+=2.5)box(k,z+d/2+1.4,.15,.15,.67,h-.12,P.darkWood,id,{building:id,floor:1,exterior:true});}
+  }
+  function path(points,width,color,id=null,y=.025){for(let i=0;i<points.length-1;i++){const [x,z]=points[i],[x2,z2]=points[i+1],dx=x2-x,dz=z2-z,len=Math.hypot(dx,dz)||1,ox=-dz/len*width/2,oz=dx/len*width/2;ground([[x+ox,z+oz],[x2+ox,z2+oz],[x2-ox,z2-oz],[x-ox,z-oz]],color,y,id);}}
+  function stepping(points){points.forEach(([x,z],i)=>prism(x,z,i%2?.49:.6,.07,.035,i%2?'#a7aa91':'#bebba0',null,7));}
+  // Garden geometry: individually shaped stones, crooked trunks, open cloud-pruned pines,
+  // irregular maple crowns and hanging willow foliage rather than stacked cylinders.
+  const rand=(seed)=>{let n=Math.sin(seed*127.1+311.7)*43758.5453;return n-Math.floor(n);};
+  function limb(a,b,r1,r2,col,id=null){
+    const v=b.map((t,i)=>t-a[i]),l=Math.hypot(...v)||1,n=v.map(q=>q/l),ref=Math.abs(n[1])>.9?[1,0,0]:[0,1,0];let u=[n[1]*ref[2]-n[2]*ref[1],n[2]*ref[0]-n[0]*ref[2],n[0]*ref[1]-n[1]*ref[0]],ul=Math.hypot(...u)||1;u=u.map(q=>q/ul);const w=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
+    const ring=(p,r)=>Array.from({length:6},(_,i)=>p.map((q,j)=>q+r*(Math.cos(i*Math.PI/3)*u[j]+Math.sin(i*Math.PI/3)*w[j]))),A=ring(a,r1),B=ring(b,r2);for(let j=0;j<6;j++){const k=(j+1)%6;face([A[j],B[j],B[k],A[k]],col,id,{shade:.79+(j%3)*.10});}
+  }
+  function mound(x,z,rx,rz,h,y,colors,seed=1,id=null){
+    const n=7,ring=(scale,yy)=>Array.from({length:n},(_,i)=>{let a=i*2*Math.PI/n+seed*.21,r=.84+rand(seed*17+i)*.30;return V(x+Math.cos(a)*rx*r*scale,yy+(rand(seed*31+i)-.5)*h*.12,z+Math.sin(a)*rz*r*scale);}),A=ring(.72,y),B=ring(1,y+h*.34),C=ring(.62,y+h*.84),top=V(x+rx*(rand(seed+91)-.5)*.35,y+h,z+rz*(rand(seed+11)-.5)*.35);
+    for(let i=0;i<n;i++){const j=(i+1)%n;face([A[i],B[i],B[j],A[j]],colors[0],id,{shade:.88+(i%3)*.055});face([B[i],C[i],C[j],B[j]],colors[1],id,{shade:.88+(i%3)*.085});face([C[i],top,C[j]],colors[2],id,{shade:.91+(i%3)*.07});}
+  }
+  function moss(x,z,rx,rz,seed=1,col='#476e53',id=null,y=.032){const p=Array.from({length:9},(_,i)=>{const a=i*Math.PI*2/9,r=.82+rand(seed*11+i)*.28;return [x+Math.cos(a)*rx*r,z+Math.sin(a)*rz*r];});ground(p,col,y,id);}
+  function stone(x,z,s=1,seed=1,id=null){mound(x,z,s*.96,s*.73,s*.72,.052,['#49564c','#788274','#9c9f88'],seed,id);if(seed%3!==0)mound(x-.12*s,z-.13*s,s*.49,s*.36,s*.13,.50*s,['#455d45','#547555','#83956a'],seed+10,id);}
+  function tree(x,z,s=1,type='pine',id=null){
+    const t=(a,b,c)=>V(x+a*s,b*s,z+c*s),seed=Math.round(Math.abs(x*17+z*31)),turn=rand(seed)>.5?1:-1,bark='#47362a';
+    const crown=(a,b,c,rx,rz,h,pal,k)=>mound(x+a*s,z+c*s,rx*s,rz*s,h*s,b*s,pal,seed+k,id);
+    if(type==='willow'){
+      const a=t(0,.04,0),b=t(-.15*turn,1.4,.06),c=t(.35*turn,2.7,-.15),d=t(.12*turn,3.8,.02);limb(a,b,.23*s,.17*s,bark,id);limb(b,c,.17*s,.12*s,bark,id);limb(c,d,.12*s,.045*s,bark,id);
+      const pal=['#315c48','#47775b','#78a16a'];for(let j=0;j<8;j++){let q=j*2*Math.PI/8,a=Math.cos(q)*(1.17+rand(seed+j)*.38),b=Math.sin(q)*(1.17+rand(seed+j+4)*.32),hh=2.8+rand(seed+j*3)*.48;limb(c,t(a,hh+.50,b),.07*s,.025*s,bark,id);crown(a,hh,b,.67,.65,.62,pal,j+2);for(let k=0;k<2;k++){const xx=a+(rand(seed+j*9+k)-.5)*.6,zz=b+(rand(seed+j*13+k)-.5)*.5;crown(xx,hh-1.15-k*.18,zz,.22,.30,1.38+k*.20,[pal[0],pal[1],pal[2]],j*7+k+80);}}
+      crown(.15,3.48,-.12,1.12,1.05,.67,pal,53);
+    }else if(type==='maple'){
+      const pal=['#70392f','#a64b39','#d47846'],a=t(0,.04,0),b=t(.16*turn,1.25,.18),c=t(-.12*turn,2.13,-.04);limb(a,b,.17*s,.12*s,bark,id);limb(b,c,.12*s,.055*s,bark,id);
+      for(let j=0;j<7;j++){let q=j*2*Math.PI/7+.3,a=Math.cos(q)*(1.0+rand(seed+j)*.7),zz=Math.sin(q)*(1.0+rand(seed+j+15)*.43),hh=1.8+rand(seed+j*5)*.85;limb(b,t(a,hh+.24,zz),.065*s,.02*s,bark,id);crown(a,hh,zz,.87,.73,.70,pal,j+20);crown(a*.82,hh+.48,zz*.82,.61,.62,.55,['#854239','#bc6241','#da9257'],j+50);}
+      crown(-.15,2.78,0,.94,.86,.80,pal,60);
+    }else{
+      const pal=['#173f38','#315f49','#577e56'],a=t(0,.04,0),b=t(.28*turn,1.18,.03),c=t(-.35*turn,2.0,.15),d=t(.08*turn,3.35,-.16);limb(a,b,.26*s,.19*s,bark,id);limb(b,c,.19*s,.12*s,bark,id);limb(c,d,.12*s,.045*s,bark,id);
+      const pads=[[-1.72*turn,1.7,.45,1.25,.77],[1.65*turn,2.05,-.48,1.22,.81],[-1.05*turn,2.52,-.94,1.02,.68],[.86*turn,2.86,.70,.93,.67],[.04,3.45,-.18,.81,.73]];
+      pads.forEach(([xx,yy,zz,rx,rz],j)=>{const start=j<2?b:c;limb(start,t(xx*.65,yy-.13,zz*.65),.10*s,.065*s,bark,id);limb(t(xx*.65,yy-.13,zz*.65),t(xx,yy+.06,zz),.063*s,.025*s,bark,id);crown(xx,yy,zz,rx,rz,.54,pal,j+10);crown(xx+.16,yy+.28,zz-.05,rx*.72,rz*.76,.34,['#315b47','#47754f','#73935e'],j+40);});
+    }
+  }
+  function shrub(x,z,s=1,id=null){const seed=Math.round(Math.abs(x*13+z*23));for(let i=0;i<3;i++){const a=i*2.1+seed*.2;mound(x+Math.cos(a)*s*.31,z+Math.sin(a)*s*.23,s*(.44+i*.042),s*.40,s*(.35+i*.04),.04,['#305a45','#52794d','#77945f'],seed+i,id);}}
+  function lantern(x,z,s=1,id=null){const stoneCol='#92988a',base=.04;prism(x,z,.43*s,.14*s,base,'#5f6d62',id,6);prism(x,z,.31*s,.10*s,base+.14*s,stoneCol,id,6);prism(x,z,.145*s,.58*s,base+.24*s,'#79857a',id,6);prism(x,z,.31*s,.12*s,base+.82*s,stoneCol,id,6);box(x,z,.44*s,.44*s,base+.94*s,.31*s,'#ba8a51',id,{window:true});for(let a of [-1,1])for(let b of [-1,1])box(x+a*.24*s,z+b*.24*s,.08*s,.08*s,base+.91*s,.36*s,'#5c6b60',id);mound(x,z,.53*s,.53*s,.28*s,base+1.23*s,['#627264','#899184','#a2a38a'],17,id);prism(x,z,.11*s,.15*s,base+1.51*s,stoneCol,id,6);}
+  function bamboo(x,z,seed,id=null){for(let i=0;i<6;i++){const xx=x+(rand(seed+i)-.5)*1.0,zz=z+(rand(seed+i+35)-.5)*1.2,h=2.4+rand(seed+i+51)*1.25,lean=(rand(seed+i+18)-.5)*.4;limb(V(xx,.04,zz),V(xx+lean,h,zz+.1),.055,.042,'#6e8c52',id);for(let j=1;j<4;j++){const hh=h*j/4,sg=j%2?1:-1;limb(V(xx+lean*j/4,hh,zz),V(xx+lean*j/4+sg*.57,hh+.28,zz+.18),.023,.008,'#4b7b51',id);mound(xx+lean*j/4+sg*.57,zz+.18,.43,.15,.17,hh+.18,['#345e46','#5e8b55','#8ca364'],seed+j+i,id);}}}
+  function gardenStep(x,z,s=1,seed=1,id=null){mound(x,z,.55*s,.38*s,.115*s,.035,['#626c61','#9da28c','#c1bca0'],seed,id);}
+  function coveredWalk(points,id){
+    for(let k=0;k<points.length-1;k++){
+      let [x,z]=points[k],[b,c]=points[k+1],dx=b-x,dz=c-z;
+      if(Math.abs(dx)>Math.abs(dz)){let w=Math.abs(dx),cx=(x+b)/2;box(cx,z,w,2,.12,.32,P.wood,id);box(cx,z,w+.2,2.4,2.95,.16,P.roof,id,{roof:true});for(let a=Math.min(x,b)+.2;a<Math.max(x,b);a+=3){box(a,z-.87,.17,.17,.44,2.5,P.darkWood,id);box(a,z+.87,.17,.17,.44,2.5,P.darkWood,id);}}
+      else {let d=Math.abs(dz),cz=(z+c)/2;box(x,cz,2,d,.12,.32,P.wood,id);box(x,cz,2.4,d+.2,2.95,.16,P.roof,id,{roof:true});for(let a=Math.min(z,c)+.2;a<Math.max(z,c);a+=3){box(x-.87,a,.17,.17,.44,2.5,P.darkWood,id);box(x+.87,a,.17,.17,.44,2.5,P.darkWood,id);}}
+    }
+  }
+  // Base: street north, river south, west back-of-house and east gardens.
+  rect(0,-3,110,79,-.08,P.earth,null,{terrain:true});rect(0,-44,120,7,-.05,P.road,null,{terrain:true});rect(0,45,123,20,-.12,P.water,'river',{terrain:true});
+  ground([[-56,34],[-39,35],[-23,34],[-5,35],[15,34],[34,35],[55,33],[55,37],[-56,37]],'#7f9a7a',.016,null,{terrain:true});
+  for(let i=0;i<14;i++){let zz=38+i%5*3.1,xx=-53+i*8.2;path([[xx,zz],[xx+4.4,zz+.25]],.07,'#789894',null,-.105);}
+  item('river','朧川','水域','園區南側','連通隅田川與神田川的水路，由垂柳掩映的河段進入私家碼頭。',45,45,.05,'building',null,false);
+  // North wall and gates.
+  box(-31,-39,48,.30,0,1.5,'#a9a487');box(31,-39,48,.30,0,1.5,'#a9a487');box(-31,-39,48,.5,1.5,.15,P.darkWood);box(31,-39,48,.5,1.5,.15,P.darkWood);
+  box(-55,-3,.35,72,0,1.35,'#acaa87');box(55,-3,.35,72,0,1.35,'#acaa87');
+  item('gate','正門','迎賓入口','北側街道','深色木門、瓦簷、院牆與「花乃井」木製招牌。',0,-39,3.5);
+  box(-4.0,-39,.55,1,.1,3.1,P.darkWood,'gate');box(4.0,-39,.55,1,.1,3.1,P.darkWood,'gate');box(0,-39,8.5,.85,2.65,.4,P.darkWood,'gate');roof(0,-39,9.0,2.4,3.1,.7,'gate');
+  rect(-.5,-30,24,15,.01,'#b7ba91','front');item('front','迎賓前庭','庭園','正門與玄關之間','石徑、苔石與修整植栽隔絕街道。北側無大型池塘；車寄供汽車及人力車停靠。',.5,-30,.15);path([[0,-39],[0,-32],[0,-25]],3.6,P.stone,'front');for(let i=0;i<6;i++){shrub(-7-i*.9,-33+(i%3)*2.1,1.1);shrub(7+i*.8,-33+(i%3)*2.1);}
+  tree(-11,-30,1.1,'pine');tree(11,-30,1.1,'maple');lantern(-3.4,-31);lantern(3.4,-31);rect(6,-35,9,4,.045,'#a6a58e','front');
+  // Main two storey: first shell, lower roof/eaves, upper shell, single main hip roof.
+  item('main','主棟','兩層主棟','中央','大廣間、十間一般與上等座敷、三間特等座敷；二樓西側另有久世私邸。',0,-2,10.8);
+  box(0,-3,43,35,.02,.52,'#898976','main');
+  box(0,-3,42.5,34.5,.54,.18,P.darkWood,'main',{building:'main',floor:1});
+  outer(0,-3,42,34,.72,3.65,'main',{building:'main',floor:1});
+  // A broad first-floor skirt eave hugs the outside, no additional usable floor.
+  for(const zz of [-20.5,14.5])box(0,zz,44.2,1.32,4.32,.18,P.roof,'main',{building:'main',floor:1,roof:true});
+  for(const xx of [-21.6,21.6])box(xx,-3,1.25,34.8,4.32,.18,P.roof,'main',{building:'main',floor:1,roof:true});
+  box(0,-3,42.5,34.5,4.38,.22,P.darkWood,'main',{building:'main',floor:2});
+  outer(0,-3,42,34,4.6,3.4,'main',{building:'main',floor:2});roof(0,-3,42,34,8.0,2.4,'main',{building:'main',floor:2});
+  // Entrance projection is lower and on the north side.
+  item('genkan','迎賓玄關','迎賓空間','主棟北側・一樓','土間、木地板高低差及鞋履整理處；玄關番與仲居迎接客人。',0,-23,3.9,'building',1,true);
+  box(0,-23,11.8,5.2,.01,.58,'#8b8a74','genkan');box(0,-23,11.2,4.8,.59,.16,P.wood,'genkan');outer(0,-23,11,4.6,.75,2.85,'genkan',{building:'main',floor:1});roof(0,-23,11,4.6,3.6,1.0,'genkan',{building:'main',floor:1});
+  // First floor inventory: 1 大廣間, 4 上等, 6 一般.
+  room('hall','大廣間','1','大廣間','主棟一樓・北中部','大型正式宴會與集會；榻榻米、深色木柱、金箔屏風、床之間與漆器膳桌。',-19,-19,5,-10,.74,{floor:1,color:'#d4bd83'});
+  const general=[['kiri','桐之間'],['hagi','萩之間'],['tsubaki','椿之間'],['fuji','藤之間'],['tachibana','橘之間'],['sakura','櫻之間']];
+  general.forEach(([id,name],i)=>{const col=i%2,row=Math.floor(i/2),x=-19+col*9.5,z=-8+row*7.05;room(id,name,'1','一般座敷','主棟一樓・中段偏西','日常預約的獨立和室，保持高級料亭水準；與後勤通道分隔。',x,z,x+8,z+6.4,.74,{floor:1,door:'east'});});
+  const upper=[['matsu','松之間'],['take','竹之間'],['ume','梅之間'],['kiku','菊之間']];upper.forEach(([id,name],i)=>{let z=-18.9+i*8.08;room(id,name,'1','上等座敷','主棟一樓・東側','高級私人宴席與重要會談，靠近東側庭園，掛軸及精緻襖畫。',8,z,19.8,z+7.4,.74,{floor:1,color:'#d5c799',door:'west'});});
+  hall(3,-.5,7,25,.74,'main',{building:'main',floor:1});hall(-10.25,2.2,1.5,21.5,.74,'main',{building:'main',floor:1});hall(0,-9.15,40,1.3,.75,'main',{building:'main',floor:1});hall(0,13.3,40,1.2,.75,'main',{building:'main',floor:1});
+  // Guest stair (east of corridor) and private/service stair west.
+  function stair(x,z,y,id,floor){for(let i=0;i<7;i++)box(x,z-1.4+i*.48,2.0,.49,y,.13+i*.44,P.wood,id,{interior:true,building:'main',floor});}
+  stair(4,-14,.75,'main',1);stair(-20.1,-4,.75,'main',1);
+  // Second-floor private wing retains south-west adjacency.
+  item('private','久世私邸','私人居住區','主棟二樓・西與西南側','久世家三位居住者的私人生活區，獨立出入口及樓梯；不得視為公開通行捷徑。',-12,-3,5.1,'2',2,true);
+  const fy=4.62;
+  room('private-study','亭主書房','2','私人房間','久世私邸・靠西南','宗臣處理館務、閱讀及私人接待之處，書案與古董收納，面向南側庭景私人緣側。',-20,5,-11,13,fy,{floor:2,color:'#b18b71',door:'north'});
+  room('private-bed','亭主寢室','2','私人房間','久世私邸・書房相鄰','私人寢室，不作公開宴客使用；與書房以襖門或廊道區隔。',-10.5,5,-4,13,fy,{floor:2,color:'#b18b71',furniture:false,door:'north'});
+  room('private-okami','女將房','2','私人房間','久世私邸・安靜內側','千代子居住及休養空間，由家人及指定仲居照料。',-20,-8,-12,3.5,fy,{floor:2,color:'#b18b71'});
+  room('private-player','代理女將房','2','私人房間','久世私邸・獨立房間','代理女將的和室，含書案、衣箱、梳妝及收納。',-11.5,-8,-4,3.5,fy,{floor:2,color:'#b18b71'});
+  room('private-living','家庭起居和室','2','私人空間','久世私邸・北側','久世家日常起居，非對外座敷。',-20,-18,-11,-9,fy,{floor:2,color:'#b18b71'});
+  room('private-bath','私邸盥洗及浴室','2','私人空間','久世私邸・北側','家族盥洗與浴室。',-10.5,-18,-4,-9,fy,{floor:2,color:'#a0a89b',noTatami:true,furniture:false});
+  hall(-2.3,-2.5,2.5,33,fy,'private',{building:'main',floor:2});hall(-12,-8.5,16,.8,fy,'private',{building:'main',floor:2});hall(-12,4.2,16,1.1,fy,'private',{building:'main',floor:2});hall(-12,13.4,16,.9,fy,'private',{building:'main',floor:2});
+  room('tsuki','月之間','2','特等座敷','主棟二樓・南面朧川','臨川的特等和式座敷，重視河景與私密性。',1,4.7,19.7,13.6,fy,{floor:2,color:'#d4b98a',door:'west'});
+  room('yuki','雪之間','2','特等座敷','主棟二樓・東側','面向東側私家庭園，用於重要貴賓的小型正式宴席。',8,-4.7,19.7,3.9,fy,{floor:2,color:'#d4b98a',door:'west'});
+  room('western','洋式貴賓室','2','特等座敷','主棟二樓・東側','深木護壁、皮革座椅、地毯、西洋式燈具與昭和初期西式家具；屬三間特等座敷之一。',3,-18.8,19.7,-5.3,fy,{floor:2,color:'#a66a5d',noTatami:true,door:'west'});
+  hall(2,-2.5,5,6,fy,'main',{building:'main',floor:2});hall(1,-.3,2.2,23,fy,'main',{building:'main',floor:2});
+  // West wing: data and individual functional rooms.
+  oneBuilding('service','帳場・料理場','後勤營運棟','主棟西側','帳場、總機、料理、食材與器皿庫房、仲居休息室及員工通道；與賓客動線分離。',-35,-5,21.5,32.5,3.25,{engawa:false});
+  const svc=[['account','帳場','館務管理',-45,-20,-36,-13],['records','帳場事務區','館務管理',-35.5,-20,-25,-13],['switch','總機室','通訊',-45,-12,-36,-6],['kitchen','料理場','後勤',-35.5,-12,-25,-1],['foodstore','食材庫房','後勤',-45,-5,-36,1],['dishstore','器皿庫房','後勤',-45,2,-36,8],['rest','仲居休息室','後勤',-35.5,0,-25,8]];
+  svc.forEach(([id,name,kind,a,b,c,d])=>room(id,name,'1',kind,'西側營運區','內部員工使用的營運空間，不作客人通行路線。',a,b,c,d,.67,{floor:1,building:'service',color:P.staff,noTatami:true,furniture:false}));
+  oneBuilding('staff-quarters','員工宿舍','員工區','西側後勤院','員工生活空間，與賓客區隔開。',-50,-18,7.4,13.5,2.5,{engawa:false});
+  oneBuilding('staff-dining','員工食堂','員工區','西側後勤院','供料亭員工共同用餐及休息。',-50,-3,7.4,9,2.5,{engawa:false});
+  oneBuilding('boiler','鍋爐房','員工區','西側後勤院','昭和初期後勤設備所在。',-50,6.5,7.4,6.6,2.3,{engawa:false});
+  oneBuilding('driver','司機休息室','員工區','西北後勤入口','司機待命與休息。',-50,-31,7.4,7,2.3,{engawa:false});
+  rect(-36,-31,20,11,.035,'#b7b39b','service-yard');item('service-yard','後勤院・員工入口','員工動線','西北側','另設員工入口、食材搬運與車輛停靠，不與迎賓入口混用。',-35,-31,.15);
+  path([[-35,-39],[-35,-24],[-35,-20]],2.6,'#8f927d','service-yard');
+  // Independent annex, old wing, Riya and tea pavilion.
+  oneBuilding('annex','離館','住宿別棟','主棟南側偏西','獨立單層住宿設施，三間客房、起居和室、盥洗與浴室。透過庭園渡廊抵達。',-12,25,27,13.2,3.1,{rise:1.45});
+  const guest=[['kikyo','桔梗之間'],['nadeshiko','撫子之間'],['shion','紫苑之間']];guest.forEach(([id,name],i)=>room(id,name,'1','住宿客房','離館・獨立庭園側','留宿用和室，有榻榻米、低桌、寢具、押入，可觀賞離館庭園。',-24.8+i*8.4,23.8,-17+i*8.4,30.9,.67,{floor:1,building:'annex',color:'#ac8f79',door:'north'}));
+  hall(-12,22.5,25,1.5,.67,'annex',{building:'annex',floor:1});room('annex-living','離館起居和室','1','住宿附屬空間','離館北側','小型共同起居空間。',-24.8,19,-14.5,21.8,.67,{floor:1,building:'annex',color:'#b7ae89',furniture:false});room('annex-bath','離館浴室與盥洗','1','住宿附屬空間','離館北側','專用獨立浴室及共用盥洗、洗手空間。',-13.8,19,-1,21.8,.67,{floor:1,building:'annex',color:'#999f92',noTatami:true,furniture:false});
+  oneBuilding('riya','璃屋','綾小路雅嗣居所','主棟南側偏東','綾小路雅嗣在花乃井的專用居所，兼供私人宴飲、會客、閱讀、寫作及日常起居；不列入離館對外住宿客房。',25,26,15,10.7,3,{rise:1.55});
+  room('riya-room','璃屋・主要和室','1','私人居所','璃屋內部','低書案、榻榻米、稿紙、筆墨與酒器；另有小玄關及服務準備空間。',18,22,32,30.7,.67,{floor:1,building:'riya',color:'#af9479'});
+  oneBuilding('old','江戶舊棟','歷史建築','西南側・與離館分開','江戶時代木造、榻榻米、襖門與舊式宴客空間；較主棟沉舊。',-39,22,18,10,2.75,{rise:1.35});
+  room('old-room','舊棟座敷','1','歷史空間','江戶舊棟內部','保留江戶時代的宴客空間。',-47.5,18,-30.5,26,.67,{floor:1,building:'old',color:'#ad9c80'});
+  oneBuilding('tea','茶室','獨立茶室','東側私家庭園','精巧素木平房，榻榻米及床之間，用於茶道、賞景和小型雅集。',43,9.5,9,8.0,2.6,{rise:1.35});
+  room('tea-room','茶室和室','1','茶道空間','茶室內部','供茶道及小型雅集使用。',38.8,6,47.2,13,.67,{floor:1,building:'tea',color:'#c1ba91'});
+  item('well','老井','歷史設施','江戶舊棟附近','保留的普通歷史設施。',-49,29,.65);prism(-49,29,.65,.58,.02,'#7d8071','well',10);prism(-49,29,.42,.025,.61,'#3d5048','well',10);box(-49,29,1.65,.15,.67,.22,P.wood,'well');
+  item('walk','庭園渡廊','有簷木造連廊','主棟南側及東側','屋簷遮蔽，串聯主棟、離館、璃屋及茶室。',6,17,3.12,'building',null,false);
+  coveredWalk([[0,14],[0,17],[-12,17],[-12,18.4]],'walk');coveredWalk([[0,17],[25,17],[25,20.6]],'walk');coveredWalk([[21,6],[36,6],[36,9.5],[38.5,9.5]],'walk');
+  // Gardens and ornamental pond, bridge, planting.
+  item('garden','私家庭園','庭園','主棟東側','以不對稱的池泉式庭園為核心，保留同一座觀賞池與短石橋；深青水色、苔石、曲折飛石、修剪松樹、秋楓、竹林與石燈籠，沿庭園渡廊通向茶室。',35,-10,.2);
+  rect(38,-3,28,35,.008,'#527457','garden');
+  // The original pond envelope remains in the same location and scale. Asymmetric shore,
+  // layered water colour and stone groups make the basin look natural rather than tiled.
+  const pond=[[28,-12],[28.9,-13.7],[31,-15],[34.2,-15.7],[38,-15.6],[41.3,-14.7],[44,-13],[45.4,-11.5],[46,-8.7],[45.2,-6.7],[44,-5.5],[41.8,-4.5],[40,-4.3],[36.4,-4.7],[33,-5.6],[30.4,-6.4],[29,-7.5],[28.1,-9.5]],pc=[37,-10];
+  const scaleP=(s)=>pond.map(([x,z])=>[pc[0]+(x-pc[0])*s,pc[1]+(z-pc[1])*s]);
+  ground(scaleP(1.10),'#334d3d',.038,'garden');ground(scaleP(1.045),'#8d9880',.043,'garden');ground(pond,'#365f5c',.049,'garden');ground(scaleP(.88),'#285551',.051,'garden');ground(scaleP(.64),'#376e66',.054,'garden');
+  const pondBanks=[[28.9,-13.7],[31,-15],[34.2,-15.7],[38,-15.6],[41.3,-14.7],[44,-13],[45.4,-11.5],[46,-8.7],[45.2,-6.7],[44,-5.5],[41.8,-4.5],[40,-4.3],[36.4,-4.7],[33,-5.6],[30.4,-6.4],[29,-7.5],[28.1,-9.5]];
+  pondBanks.forEach(([x,z],i)=>{if(Math.abs(x-36)<1.25&&(z<-14||z>-5.2))return;const dx=x-pc[0],dz=z-pc[1],len=Math.hypot(dx,dz);const xx=x+dx/len*.22,zz=z+dz/len*.22;stone(xx,zz,.62+rand(i*5)*.55,i+22,'garden');if(i%3===0)stone(xx+dx/len*.67,zz+dz/len*.67,.52,i+42,'garden');});
+  // Water ripples are small geometry strokes, not a texture or an extra water body.
+  const ripples=[[30.5,-10.5,2.1],[31.1,-12.3,1.3],[32.8,-7.6,1.8],[39,-12.8,2.4],[41,-10.7,2],[42,-8.0,1.65],[39.6,-6.8,1.2],[33.6,-13.4,.9],[44,-9.2,.7]];ripples.forEach(([x,z,l],i)=>path([[x-l/2,z],[x,z+.12],[x+l/2,z-.05]],.07,i%3?'#789d7d':'#b2b99a','garden',.067));
+  // A few discreet koi silhouettes and autumn leaves on the pond are ornamental only.
+  [[31.8,-9.7,.9],[40.7,-11.1,-.7],[41.7,-8.1,.25],[33.5,-12.9,1.4]].forEach(([x,z,a],i)=>{const tt=(u,v)=>[x+Math.cos(a)*u-Math.sin(a)*v,z+Math.sin(a)*u+Math.cos(a)*v];ground([tt(-.40,0),tt(-.17,-.13),tt(.20,-.12),tt(.36,0),tt(.20,.11),tt(-.17,.13)],i%2?'#d8c996':'#b86a44',.078,'garden');ground([tt(-.40,0),tt(-.65,-.14),tt(-.62,.14)],'#c88d61',.081,'garden');if(i%2)ground([tt(-.16,-.10),tt(.06,-.11),tt(.06,.09),tt(-.15,.1)],'#ab5c3f',.082,'garden');});
+  item('bridge','庭園石橋','庭園設施','東側觀賞池','低拱石橋保留原位置，分節石板、舊石邊緣與苔痕銜接兩端飛石。',36,-10,.5,'building',null,false);
+  for(let i=0;i<9;i++){let zz=-15.4+i*1.40,h=.19+Math.sin(i/8*Math.PI)*.53;box(36,zz,2.30,1.36,.045,h,'#95988c','bridge');box(36,zz,2.16,1.31,.045+h,.07,i%3===0?'#d0c9ad':'#b8b79e','bridge');for(let s of [-1,1])box(36+s*1.08,zz,.15,1.31,.11+h,.12,'#7b8272','bridge');if(i%3===0)moss(35.0,zz,.13,.29,i+4,'#527352','bridge',.25+h);}
+  // Open ground, branching stepping stones and textured moss seams.
+  const trails=[[23,-17],[24.6,-16.2],[26.3,-15.9],[27.8,-16.5],[29.5,-17.6],[31.3,-17.9],[33,-17.5],[34.6,-16.8],[36,-16.6],[36,-3.2],[37.1,-1.9],[38.2,-.5],[39.0,1.0],[39.9,2.6],[40.9,4.3],[49,15],[50.6,13.9],[52,12],[25.2,-4.1],[26.3,-2.7],[27.6,-1.5],[29.1,-.5],[30.8,.5],[32.5,1.8],[34.2,2.9]];trails.forEach(([x,z],i)=>gardenStep(x,z,.9+rand(i)*.25,i+90,'garden'));
+  const beds=[[25.2,-11.2,2.0,3.4],[28,-18,2,1.4],[41.8,-17.8,2.6,1.8],[48.7,-14,2.1,3.6],[48.5,-4,2.7,2.5],[28.8,-4.1,1.9,1.8],[32.0,-.2,2.3,1.3],[50.8,1.6,1.6,2.4],[25.5,1.5,1.7,2.3],[25.8,11.5,2.2,2.3],[30.0,13.4,2.6,1.6],[50.5,16.2,2.2,1.5]];
+  beds.forEach(([x,z,a,b],i)=>{moss(x,z,a,b,50+i,'#3b684d','garden');moss(x+.22,z-.24,a*.68,b*.61,75+i,'#65885b','garden',.036);for(let j=0;j<4;j++){let q=j*1.9+i*.4,xx=x+Math.cos(q)*a*.64,zz=z+Math.sin(q)*b*.58;shrub(xx,zz,.68+rand(i*9+j)*.47,'garden');}if(i%2===0)stone(x+.25,z-.32,1.02,i+51,'garden');});
+  // Trees frame the pond while retaining sight lines from the east-facing rooms and tea house.
+  [[25,-19,1.12,'maple'],[32,-19.4,1.1,'pine'],[46.8,-18.4,1.21,'pine'],[50.2,-10.4,1.05,'maple'],[50.7,-2.2,1.0,'pine'],[28.1,-3.4,1.17,'pine'],[25.2,1.8,.92,'maple'],[31.3,3.0,.78,'pine'],[49.9,16.1,.91,'maple'],[26,12.7,.84,'pine']].forEach(([x,z,s,t])=>tree(x,z,s,t,'garden'));
+  for(const [x,z,s] of [[26,-10.7,1.15],[47.4,-6.1,.95],[39.1,2.4,.9],[51.4,13.9,.78]]){lantern(x,z,s,'garden');moss(x,z,.75,.58,Math.round(x),'#547b50','garden');}
+  [[52.3,-18.3,14],[52.5,-14.6,18],[52.2,-10.8,22],[51.6,-6.0,36],[52,3.2,42]].forEach(([x,z,s])=>bamboo(x,z,s,'garden'));
+  // A few fern-like leaf fans and autumn leaf clusters on the moss, clear of the trail.
+  for(let i=0;i<18;i++){let [x,z,a,b]=beds[i%beds.length],xx=x+(rand(i+200)-.5)*a,zz=z+(rand(i+410)-.5)*b;for(let j=0;j<4;j++){let ang=j*1.6+i;limb(V(xx,.07,zz),V(xx+Math.cos(ang)*.40,.23,zz+Math.sin(ang)*.34),.025,.009,'#89a06a','garden');}}
+  item('annex-garden','離館獨立庭園','庭園','離館南側','安靜的苔庭，沿南側飛石散步，疏落楓樹、石燈籠及苔石圍出獨立視線；保持既定無池塘的設計。',-12,33.1,.2,'building',null,false);
+  rect(-12,33.2,27,3.8,.02,'#618362','annex-garden');
+  for(let i=0;i<11;i++){let x=-23+i*2,z=33+(i%3-1)*.27;gardenStep(x,z,.82+rand(i)*.12,100+i,'annex-garden');}
+  [[-23.6,34.6],[-19.2,34.65],[-14.6,34.8],[-10.6,34.6],[-6.0,34.65],[-1.9,34.3]].forEach(([x,z],i)=>{moss(x,z,1.45,.57,i+70,'#456f4f','annex-garden');shrub(x,z,.73,'annex-garden');stone(x+.65,z-.08,.45+i%2*.12,i+60,'annex-garden');});
+  tree(-23.6,34.0,.69,'maple','annex-garden');tree(-1.2,34.1,.72,'maple','annex-garden');lantern(-18,34.0,.72,'annex-garden');lantern(-4,34.0,.72,'annex-garden');
+  item('river-garden','臨水庭園','庭園','南側朧川沿岸','以垂柳形成臨水遮蔭，沿岸保留木造廊道、石徑及低矮植栽，兼顧朧川景色與庭園隱私。',38,34,.2);
+  rect(38.5,34,29,3,.016,'#567e60','river-garden');
+  for(let i=0;i<10;i++){let x=-53+i*11.2;if(x>-43&&x<-30)continue;tree(x,36.0,i%2?1.08:.90,'willow','river-garden');}for(let i=0;i<9;i++){let x=5+i*5.4;shrub(x,33.8,.78,'river-garden');moss(x,34.4,1.3,.65,i+92,'#426c51','river-garden');if(i%2===0)stone(x+.85,35.0,.58,i+110,'river-garden');}
+  // Private dock southwest and watergate, separate boat attendant shed.
+  item('dock','私家碼頭・水門','水路入口','西南側・朧川','屋形船停靠與登岸處，與食材搬運口分隔。',-32,37,.8);
+  box(-32,37.5,7.2,8.2,-.12,.55,P.wood,'dock');for(let i=0;i<7;i++)box(-32,33.8+i*1.14,7.3,.065,.45,.04,P.darkWood,'dock');for(const x of [-35.7,-28.3])for(const z of [34,38,41])box(x,z,.25,.25,-.14,1.15,P.darkWood,'dock');
+  box(-32,33.6,5.0,.6,.25,2.35,P.darkWood,'dock');roof(-32,33.6,5.6,1.6,2.6,.6,'dock');
+  oneBuilding('boat-rest','船夫待機處','水路附屬','碼頭附近','船夫待命及休息，不與後勤搬運口混用。',-38,30.7,5,3.8,1.8,{rise:.8,engawa:false});
+  item('boat','屋形船','船隻','朧川','可乘船進入花乃井私家碼頭。',-24,43,1.0,'building',null,false);
+  box(-24,43,3,9,-.12,.3,P.darkWood,'boat');box(-24,43.2,2.15,5.7,.16,1.25,P.wall,'boat');roof(-24,43.2,2.15,5.7,1.41,.6,'boat');
+  const routes={
+    land:{name:'陸路',color:'#b97740',night:'#ffd092',description:'街道 → 正門 → 迎賓前庭 → 迎賓玄關 → 館內廊道 → 庭園渡廊',points:[[0,-46],[0,-39],[0,-32],[0,-25],[0,-20],[3.2,-16],[3.2,-9],[3.2,13],[0,17],[20,17]]},
+    water:{name:'水路',color:'#287d8f',night:'#8ad8df',description:'朧川 → 水門 → 私家碼頭 → 臨水庭園／廊道 → 離館、璃屋或主棟',points:[[-12,48],[-32,42],[-32,35],[-28,32],[-26,17],[-12,17],[0,17],[25,17],[25,20.6]]},
+    staff:{name:'員工',color:'#ad4c55',night:'#f2a5a8',description:'西北員工入口 → 後勤院 → 料理場／庫房 → 員工通道 → 座敷服務出入口',points:[[-35,-46],[-35,-38],[-35,-24],[-35,-6],[-23,-6],[-21,-6],[-21,8],[-21,13],[-1,13]]}
+  };
+  window.HANANOI={faces,items,itemById,routes};
+})();
+
+</script>
+  <script>
+/* Orthographic 3D renderer and interaction controller; runs entirely offline. */
+(function(){
+  const {faces,items,itemById,routes}=window.HANANOI;
+  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+  const viewport=q('#viewport'),canvas=q('#scene'),ctx=canvas.getContext('2d'),markerLayer=q('#markerLayer'),glCanvas=q('#glScene');
+  let gpu=null;
+  // Depth-buffered WebGL is preferred; the overlay and fallback are Canvas 2D.
+  try{
+    const gl=glCanvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
+    if(gl){
+      const compile=(kind,source)=>{const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+      const prog=gl.createProgram();gl.attachShader(prog,compile(gl.VERTEX_SHADER,'attribute vec3 a_pos; attribute vec3 a_col; varying vec3 v_col; void main(){gl_Position=vec4(a_pos,1.0);v_col=a_col;}'));gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,'precision mediump float; varying vec3 v_col; void main(){gl_FragColor=vec4(v_col,1.0);}'));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+      const buffer=gl.createBuffer(),ap=gl.getAttribLocation(prog,'a_pos'),ac=gl.getAttribLocation(prog,'a_col');gpu={gl,prog,buffer,ap,ac};
+    }
+  }catch(e){console.warn('WebGL unavailable, using software Canvas fallback:',e.message);gpu=null;}
+  glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gpu=null;glCanvas.style.display='none';render();});
+  const state={floor:'all',hideRoof:false,night:false,labels:true,route:null,filter:'all',search:'',selected:null,roomView:null,yaw:.64,elev:.73,zoom:1,panX:0,panY:0,focusX:0,focusZ:0};
+  let w=0,h=0,dpr=1,raf=0,hit=[],projected=[],pointer=null;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const rgb=c=>{const n=parseInt(c.slice(1),16);return[n>>16,(n>>8)&255,n&255]};
+  function shaded(c,shade=1,window=false,selected=false){
+    let a=rgb(c);if(state.night){if(window)a=[238,180,94];else a=[a[0]*.52+11,a[1]*.60+16,a[2]*.70+12];}
+    if(selected)a=a.map((v,i)=>v*.66+[223,178,79][i]*.34);let m=state.night&&window?1:shade;
+    return a.map(v=>Math.round(clamp(v*m,0,255)));
+  }
+  function color(...args){return `rgb(${shaded(...args).join(',')})`;}
+  function geometry(face){const p=face.points;face.center=p.reduce((a,b)=>[a[0]+b[0]/p.length,a[1]+b[1]/p.length,a[2]+b[2]/p.length],[0,0,0]);const a=p[0],b=p[1],c=p[2],v=b.map((n,i)=>n-a[i]),u=c.map((n,i)=>n-a[i]);face.normal=[v[1]*u[2]-v[2]*u[1],v[2]*u[0]-v[0]*u[2],v[0]*u[1]-v[1]*u[0]];}
+  faces.forEach(geometry);
+  function visibility(f){
+    if(f.sunPatch&&state.night)return false;
+    if(state.roomView){if(f.id!==state.roomView||!f.interior)return false;if(f.cutawaySide){const a=Math.sin(state.yaw),b=Math.cos(state.yaw);if((f.cutawaySide==='east'&&a>0)||(f.cutawaySide==='west'&&a<0)||(f.cutawaySide==='south'&&b>0)||(f.cutawaySide==='north'&&b<0))return false;}return true;}
+    if(f.detailOnly)return false;
+    if(f.ground||!f.building&&!f.interior&&!f.roof)return true;
+    const main=f.building==='main';
+    if(state.floor==='1'&&main&&f.floor===2)return false;
+    if(state.floor==='2'){
+      if(main&&f.floor===1){if(f.interior||f.roof)return false;return true;}
+      if(!main){return !f.interior;}
+    }
+    if(f.roof)return !state.hideRoof;
+    if(f.interior){
+      if(!state.hideRoof)return false;
+      if(state.floor==='all'&&main&&f.floor===1)return false;
+      return true;
+    }
+    if(f.exterior&&state.hideRoof){
+      if(state.floor==='all'&&main&&f.floor===1)return true;
+      return false;
+    }
+    return true;
+  }
+  function projection(){const c=Math.cos(state.yaw),s=Math.sin(state.yaw),ce=Math.cos(state.elev),se=Math.sin(state.elev),r=state.roomView?itemById[state.roomView].interior:null,scale=(r?Math.min(w/(r.w*1.45+r.d*.65+2),h/(r.w*.55+r.d*.95+4.8)):Math.min(w/146,h/90))*state.zoom,ox=w/2+state.panX,oy=(r?h*.63:h*.51)+state.panY;
+    const project=([x,y,z])=>{x-=state.focusX;z-=state.focusZ;if(r)y-=r.y;const dep=x*s+z*c;return [ox+(x*c-z*s)*scale,oy+(dep*se-y*ce)*scale,dep*ce+y*se];};
+    return{project,c,s,ce,se,scale};
+  }
+  function poly(points){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();}
+  const gardenIDs=new Set(['garden','front','annex-garden','river-garden','bridge']);
+  function draw(){
+    raf=0;if(!w||!h)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!gpu){const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,state.night?'#263b31':'#e7e2d1');bg.addColorStop(1,state.night?'#162b28':'#c2c8ac');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);}
+    const p=projection(),{project,s,c,ce,se}=p;
+    // Project and painter-sort opaque faces. Ground planes are drawn first by altitude.
+    let ground=[],world=[];hit=[];projected=[];
+    for(const f of faces){if(!visibility(f))continue;
+      const norm=f.normal,view=norm[0]*s*ce+norm[1]*se+norm[2]*c*ce;
+      const z=project(f.center)[2];
+      // Roof surface windings and polygonal garden pieces differ; keep them two-sided.
+      if(!f.ground&&!f.roof&&norm[1]<-.001&&Math.abs(norm[0])+Math.abs(norm[2])<.0001){/* some prism caps are clockwise; render */}
+      else if(!f.ground&&!f.roof&&view<-.001)continue;
+      const points=f.points.map(project);if(points.every(a=>a[0]<-100)||points.every(a=>a[0]>w+100)||points.every(a=>a[1]<-100)||points.every(a=>a[1]>h+100))continue;
+      const d={...f,points,z};if(f.ground)ground.push(d);else world.push(d);
+    }
+    ground.sort((a,b)=>a.center[1]-b.center[1]||a.z-b.z);world.sort((a,b)=>a.z-b.z);
+    const ordered=ground.concat(world);
+    if(gpu)drawGPU(ordered);
+    for(const d of ordered){
+      const selected=!state.roomView&&d.id&&d.id===state.selected&&!gardenIDs.has(d.id);
+      if(!gpu){poly(d.points);ctx.fillStyle=color(d.color,d.shade??1,d.window,selected);ctx.fill();if(!d.ground&&!d.tatami){ctx.strokeStyle=selected?'rgba(238,199,106,.75)':state.night?'rgba(14,28,24,.24)':'rgba(40,55,37,.12)';ctx.lineWidth=selected?.9:.35;ctx.stroke();}}
+      if(d.id)hit.push(d);
+    }
+    if(state.route&&!state.roomView)drawRoute(routes[state.route],project);
+    drawNorth(p);drawMarkers(project);
+  }
+  function drawGPU(ordered){
+    const {gl,prog,buffer,ap,ac}=gpu;const vertex=[];
+    for(const f of ordered){const [r,g,b]=shaded(f.color,f.shade??1,f.window,!state.roomView&&!!f.id&&f.id===state.selected&&!gardenIDs.has(f.id)).map(v=>v/255);const p=f.points;
+      const add=a=>vertex.push(a[0]/w*2-1,1-a[1]/h*2,-a[2]/200,r,g,b);
+      for(let i=1;i<p.length-1;i++){add(p[0]);add(p[i]);add(p[i+1]);}
+    }
+    gl.viewport(0,0,glCanvas.width,glCanvas.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertex),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(ac);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(ac,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,vertex.length/6);
+  }
+  function drawRoute(route,project){
+    const pts=route.points.map(([x,z])=>project([x,.45,z]));const cc=state.night?route.night:route.color;
+    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=state.night?'#162d26':'#f8efd7';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=cc;ctx.lineWidth=3.2;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([]);
+    pts.forEach((a,i)=>{if(i!==0&&i!==pts.length-1&&i%2===0)return;ctx.beginPath();ctx.arc(a[0],a[1],i===0||i===pts.length-1?5:3,0,2*Math.PI);ctx.fillStyle=cc;ctx.fill();ctx.strokeStyle=state.night?'#162d26':'#f8efd7';ctx.lineWidth=1.5;ctx.stroke();});ctx.restore();
+  }
+  function drawNorth(p){const angle=Math.atan2(p.s,p.c*p.se)*180/Math.PI;q('#northArrow').style.transform=`rotate(${angle}deg)`}
+  const primary=new Set(['main','gate','front','genkan','service','annex','riya','old','tea','garden','dock','river-garden','service-yard','staff-quarters','driver','boat-rest']);
+  const firstRooms=new Set(['hall','kiri','hagi','tsubaki','fuji','tachibana','sakura','matsu','take','ume','kiku','kikyo','nadeshiko','shion']);
+  function markerCandidates(){
+    if(state.roomView)return [];
+    if(!state.labels)return state.selected?[itemById[state.selected]]:[];
+    if(state.floor==='all'&&!state.hideRoof)return items.filter(i=>primary.has(i.id)||i.id===state.selected);
+    if(state.floor==='1')return items.filter(i=>firstRooms.has(i.id)||i.id===state.selected||['service','riya','old','tea','dock','genkan','garden'].includes(i.id));
+    if(state.floor==='2'||state.floor==='all'&&state.hideRoof)return items.filter(i=>['tsuki','yuki','western','private-study','private-bed','private-okami','private-player','private','annex','riya','old','tea','service','garden','dock'].includes(i.id)||i.id===state.selected);
+    return [];
+  }
+  function markerY(i){if(i.floor!=null&&i.group!=='building')return i.y+.9;if(state.hideRoof&&i.id==='main')return state.floor==='1'?1.3:5.6;if(i.id==='genkan'&&state.hideRoof)return .9;if(i.id==='annex'&&state.hideRoof&&state.floor!=='2')return 1.1;if(i.id==='private')return 5.5;return i.y;}
+  function drawMarkers(project){
+    markerLayer.replaceChildren();const occupied=[];const candidates=markerCandidates().filter(Boolean).map(i=>({i,p:project([i.x,markerY(i),i.z])}));
+    candidates.sort((a,b)=>Number(b.i.id===state.selected)-Number(a.i.id===state.selected)||Number(primary.has(b.i.id))-Number(primary.has(a.i.id))||b.p[2]-a.p[2]);
+    for(const {i,p} of candidates){const small=i.group!=='building';if(p[0]<22||p[0]>w-22||p[1]<32||p[1]>h-16)continue;
+      const size=small?9:11,tw=i.name.length*(size+.3)+13,th=small?15:21,x=p[0]-tw/2,y=p[1]-th;
+      if(occupied.some(o=>x<o.x+o.w+3&&x+tw+3>o.x&&y<o.y+o.h+3&&y+th+3>o.y)&&i.id!==state.selected)continue;
+      if(p[0]<166&&p[1]<92&&i.id!==state.selected)continue;
+      occupied.push({x,y,w:tw,h:th});const el=document.createElement('button');el.className='map-label'+(small?' small':'')+(i.id===state.selected?' selected':'');el.textContent=i.name;el.dataset.id=i.id;el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.title=i.kind+'｜'+i.loc;el.addEventListener('click',e=>{e.stopPropagation();select(i.id,false);});markerLayer.appendChild(el);
+    }
+  }
+  function render(){if(!raf)raf=requestAnimationFrame(draw)}
+  function resize(){const r=viewport.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(2,window.devicePixelRatio||1);glCanvas.width=canvas.width=Math.round(w*dpr);glCanvas.height=canvas.height=Math.round(h*dpr);render();}
+  new ResizeObserver(resize).observe(viewport);window.addEventListener('resize',resize);
+  const pressed=(el,value)=>el.setAttribute('aria-pressed',String(!!value));
+  function updateControls(){
+    qa('[data-floor]').forEach(el=>pressed(el,el.dataset.floor===state.floor));pressed(q('#roof'),state.hideRoof);q('#roof span').textContent=state.hideRoof?'顯示屋頂':'隱藏屋頂';pressed(q('#night'),state.night);q('#night span').textContent=state.night?'日景':'夜景';pressed(q('#labels'),state.labels);viewport.classList.toggle('night-mode',state.night);
+    qa('[data-route]').forEach(el=>pressed(el,el.dataset.route===state.route));q('#routeDescription').textContent=state.route?routes[state.route].description:'選擇動線以顯示概念路徑。';
+    q('#viewHeading').textContent=state.roomView?itemById[state.roomView].name:gardenIDs.has(state.selected)?itemById[state.selected].name:state.floor==='all'?'園區全覽':state.floor==='1'?'一樓配置':'二樓配置';q('#viewSub').textContent=state.roomView?itemById[state.roomView].grade+'・室內提案':gardenIDs.has(state.selected)?'秋季庭景・園區細覽':state.floor==='all'?'朧川沿岸・月島':state.floor==='1'?'宴客・後勤・獨立離屋':'特等座敷・久世私邸';viewport.classList.toggle('room-mode',!!state.roomView);q('#roomFocus').hidden=!state.selected||(!itemById[state.selected]?.interior&&!gardenIDs.has(state.selected));q('#roomFocus').textContent=state.roomView?'返回樓層':gardenIDs.has(state.selected)?'庭園細覽 →':'室內細覽 →';
+    qa('[data-filter]').forEach(el=>pressed(el,el.dataset.filter===state.filter));
+  }
+  function resetView(){const i=state.roomView?itemById[state.roomView]:null;Object.assign(state,{yaw:i?-.68:.64,elev:.73,zoom:1,panX:0,panY:0,focusX:i?i.x:0,focusZ:i?i.z:0});render()}
+  function setFloor(f){state.roomView=null;state.floor=f;state.hideRoof=f!=='all';state.selected=null;state.focusX=state.focusZ=state.panX=state.panY=0;state.zoom=1;state.elev=f==='all'?.73:1.13;if(f!=='all')state.yaw=.18;else state.yaw=.64;detail(null);updateControls();drawList();render()}
+  function detail(i){q('#detailType').textContent=i?i.kind:'建築群';q('#detailName').textContent=i?i.name:'花乃井';q('#detailLocation').textContent=i?i.loc:'北向街道・南臨朧川';q('#detailDesc').textContent=i?i.desc:'創立於文化七年（1810）。兩層木造主棟與臨水離屋、私家庭園及碼頭相連，映照昭和九年的百年料亭風華。';q('.detail-counts').style.display=i?'none':'';q('#finish').hidden=!i?.finish;q('#finishText').textContent=i?.finish||'';q('#roomFocus').hidden=!i?.interior&&!gardenIDs.has(i?.id);}
+  function focusGarden(id){const i=itemById[id];if(!i||!gardenIDs.has(id))return;state.roomView=null;state.floor='all';state.hideRoof=false;state.route=null;state.selected=id;const cfg={garden:[37,-7,.85,.90,3.25],front:[0,-30,-.12,.98,3.1],'annex-garden':[-12,33,.34,.90,3.6],'river-garden':[35,34,.62,.86,3.1],bridge:[36,-10,.88,1.1,3.65]}[id];Object.assign(state,{focusX:cfg[0],focusZ:cfg[1],yaw:cfg[2],elev:cfg[3],zoom:cfg[4],panX:0,panY:0});detail(i);drawList();updateControls();render();}
+  function enterRoom(id){const i=itemById[id];if(!i?.interior)return;state.roomView=id;state.selected=id;state.route=null;Object.assign(state,{yaw:-.68,elev:.73,zoom:1,panX:0,panY:0,focusX:i.x,focusZ:i.z});detail(i);drawList();updateControls();render();}
+  function select(id,focus=false){const i=itemById[id];if(!i)return;
+    if(focus&&gardenIDs.has(id)){focusGarden(id);return;}
+    if(state.roomView){if(i.interior){enterRoom(id);return;}state.roomView=null;}
+    if(i.group==='1'||i.group==='2'){
+      const fl=i.group;const changed=state.floor!==fl||!state.hideRoof;state.floor=fl;state.hideRoof=true;if(changed){state.elev=1.17;state.yaw=.18;state.focusX=state.focusZ=state.panX=state.panY=0;state.zoom=1;}
+    }else if(state.floor==='2'&&i.id!=='main'&&i.id!=='garden'&&i.id!=='river'){state.floor='all';state.hideRoof=false;state.yaw=.64;state.elev=.73;}
+    state.selected=id;detail(i);if(focus){state.focusX=i.x;state.focusZ=i.z;state.panX=state.panY=0;state.zoom=i.group==='building'?1.35:1.85;}
+    drawList();updateControls();render();
+  }
+  function drawList(){const el=q('#catalogItems');let oldScroll=el.scrollTop;el.replaceChildren();const term=state.search.trim().toLowerCase();let filtered=items.filter(i=>(state.filter==='all'||i.group===state.filter)&&(term===''||`${i.name} ${i.kind} ${i.loc}`.toLowerCase().includes(term)));q('#count').textContent=`${filtered.length} 處`;
+    const order=[['building','園區與建築'],['1','一樓・獨立平房'],['2','二樓']];
+    for(const [key,label] of order){const arr=filtered.filter(i=>i.group===key);if(!arr.length)continue;const hd=document.createElement('div');hd.className='group-label';hd.textContent=label;el.append(hd);for(const i of arr){const btn=document.createElement('button');btn.className='catalog-item'+(i.id===state.selected?' selected':'');btn.dataset.id=i.id;let name=document.createElement('span');name.className='name';name.textContent=i.name;let typ=document.createElement('small');typ.textContent=i.kind+' ›';btn.append(name,typ);btn.addEventListener('click',()=>select(i.id,true));el.append(btn);}}
+    if(!filtered.length){const n=document.createElement('div');n.className='empty';n.textContent='沒有符合的空間。';el.append(n);}el.scrollTop=oldScroll;
+  }
+  function pointInside(x,y,p){let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
+  function pick(x,y){let best=null,bestDepth=-Infinity;for(let i=hit.length-1;i>=0;i--){const f=hit[i];if(itemById[f.id]&&pointInside(x,y,f.points)){
+    const p=f.points;for(let j=1;j<p.length-1;j++){let a=p[0],b=p[j],c=p[j+1],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-8)continue;let u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,t=1-u-v;if(u>=-.001&&v>=-.001&&t>=-.001){const z=u*a[2]+v*b[2]+t*c[2];if(z>bestDepth){bestDepth=z;best=f;}}}
+  }}if(best)select(best.id,false);}
+  qa('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(b.dataset.floor)));
+  q('#roomFocus').addEventListener('click',()=>{if(state.roomView){const id=state.roomView;state.roomView=null;select(id,true);}else if(gardenIDs.has(state.selected))focusGarden(state.selected);else if(state.selected)enterRoom(state.selected);});
+  q('#roof').addEventListener('click',()=>{if(state.roomView){setFloor(state.floor);return;}state.hideRoof=!state.hideRoof;state.selected=null;detail(null);updateControls();drawList();render()});q('#night').addEventListener('click',()=>{state.night=!state.night;updateControls();render()});q('#labels').addEventListener('click',()=>{state.labels=!state.labels;updateControls();render()});
+  q('#reset').addEventListener('click',()=>{if(state.roomView){resetView();return;}resetView();state.selected=null;detail(null);updateControls();drawList();});
+  q('#plus').addEventListener('click',()=>{state.zoom=clamp(state.zoom*1.16,.46,4.2);render()});q('#minus').addEventListener('click',()=>{state.zoom=clamp(state.zoom/1.16,.46,4.2);render()});
+  qa('[data-route]').forEach(b=>b.addEventListener('click',()=>{state.route=state.route===b.dataset.route?null:b.dataset.route;updateControls();render()}));
+  qa('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.filter;updateControls();drawList()}));q('#find').addEventListener('input',e=>{state.search=e.target.value;drawList()});
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());const active=new Map();let pinch=null;
+  canvas.addEventListener('pointerdown',e=>{active.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(active.size===2){const [a,b]=[...active.values()];pinch={dist:Math.hypot(b[0]-a[0],b[1]-a[1]),zoom:state.zoom};pointer=null;return;}pointer={id:e.pointerId,x:e.clientX,y:e.clientY,originX:e.clientX,originY:e.clientY,move:false,pan:e.shiftKey||e.button===1||e.button===2};});
+  canvas.addEventListener('pointermove',e=>{if(!active.has(e.pointerId))return;active.set(e.pointerId,[e.clientX,e.clientY]);if(active.size===2&&pinch){const[a,b]=[...active.values()];state.zoom=clamp(pinch.zoom*Math.hypot(b[0]-a[0],b[1]-a[1])/Math.max(1,pinch.dist),.46,4.2);render();return;}if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer.move=pointer.move||Math.hypot(e.clientX-pointer.originX,e.clientY-pointer.originY)>4;if(pointer.move){if(pointer.pan||e.shiftKey){state.panX+=dx;state.panY+=dy;}else{state.yaw+=dx*.008;state.elev=clamp(state.elev-dy*.007,.30,1.49);}render();}pointer.x=e.clientX;pointer.y=e.clientY;});
+  function up(e){active.delete(e.pointerId);if(active.size<2)pinch=null;if(pointer&&e.pointerId===pointer.id){if(!pointer.move&&e.button===0){const r=canvas.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top);}pointer=null;}}
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>{active.delete(e.pointerId);pointer=null;pinch=null;});canvas.addEventListener('wheel',e=>{e.preventDefault();state.zoom=clamp(state.zoom*Math.exp(-e.deltaY*.0014),.46,4.2);render()},{passive:false});
+  viewport.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=','Escape'].includes(k))return;e.preventDefault();if(k==='ArrowLeft')state.yaw-=.12;if(k==='ArrowRight')state.yaw+=.12;if(k==='ArrowUp')state.elev=clamp(state.elev+.09,.30,1.49);if(k==='ArrowDown')state.elev=clamp(state.elev-.09,.30,1.49);if(k==='+'||k==='=')state.zoom=clamp(state.zoom*1.1,.46,4.2);if(k==='-')state.zoom=clamp(state.zoom/1.1,.46,4.2);if(k==='Escape')resetView();render()});
+  window.HANANOI_APP={state,select,setFloor,render,resetView,getHit:()=>hit,renderer:()=>gpu?'WebGL depth-buffered':'Canvas 2D fallback'};
+  drawList();updateControls();resize();
+})();
+
+</script>
+</body>
+</html>
